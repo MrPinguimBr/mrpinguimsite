@@ -293,6 +293,8 @@ footer a{display:inline-block;padding:11px 9px;font-weight:700}
     if(v!=='inicio'&&on)toggle();medir()};
   const ir=()=>{rota();scrollTo(0,0)};
   addEventListener('hashchange',ir);
+  // Link direto (/#discord): o navegador rola até a seção ao carregar; volta para o topo
+  if(location.hash)addEventListener('load',()=>{scrollTo(0,0);requestAnimationFrame(()=>setTimeout(()=>scrollTo(0,0)))});
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){$('busca').value='';busca();setTimeout(ir)}});
   const busca=()=>{const q=n($('busca').value.trim());if(q){$('main').dataset.v='busca';medir()}else rota();let k=0;[...vs,...vi].forEach(v=>{const y=n(v.textContent).includes(q);v.hidden=!y;k+=y});for(const s of['videos','jogos','projetos','construcao'])$(s).hidden=!$(s).querySelector(':is(.v,.vi):not([hidden])');$('nada').hidden=k>0};
   $('busca').oninput=busca;$('f').onsubmit=e=>{e.preventDefault();busca();['videos','jogos','projetos','construcao','nada'].map($).find(e=>!e.hidden).scrollIntoView()};
