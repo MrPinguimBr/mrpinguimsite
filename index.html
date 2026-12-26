@@ -32,7 +32,12 @@ a{color:var(--link)}a:hover{color:#c00}
 <style>
 header{background:#fff}
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding-block:10px}
-.logo{display:flex;align-items:center;gap:8px;font:700 30px/1 "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;letter-spacing:-.05em;color:#111;text-decoration:none}
+.logo{display:flex;align-items:baseline;gap:5px;padding-top:5px;font:700 33px/1 "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;letter-spacing:-.05em;text-decoration:none}
+.logo,.logo:hover{color:var(--navy)}
+.logo span{position:relative;padding:9px 10px 5px 9px;border:1px solid #0a4f8f;border-radius:9px;background:linear-gradient(#5fc4f5,#1b7fc9 52%,#0a5fa8);box-shadow:inset 0 -1px 0 #ffffff59,0 1px 2px #0004;color:#fff;text-shadow:0 1px 2px #06315c}
+.logo:hover span{background:linear-gradient(#7dd2fa,#2b90da 52%,#0f6cbb)}
+.logo svg{position:absolute;left:-4px;top:-6px;width:calc(100% + 8px);height:15px;overflow:visible}
+@media(max-width:460px){.logo{font-size:26px;gap:4px}.logo span{padding:8px 8px 4px 7px;border-radius:7px}.logo svg{height:13px}}
 .lk{display:flex;flex-wrap:wrap}
 .lk a{padding:11px 9px;font-weight:700}
 .lk a+a{border-left:1px solid #ccc;padding-block:0;margin-block:11px}
@@ -45,7 +50,7 @@ header{background:#fff}
 @media(max-width:600px){.tabs{gap:2px}.tabs a{flex:1 1 auto;padding-inline:3px;font-size:13px}.lk a{padding-inline:8px}}
 </style>
 <header>
-  <div class="in top"><a class="logo" href="#inicio">Project Club</a>
+  <div class="in top"><a class="logo" href="#inicio">Project <span>Club<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10C2 4 8 3 14 4C22 0 34 1 42 3C54 0 68 1 76 3C86 1 98 3 98 10C98 15 92 15 90 11C86 9 82 11 80 14C77 18 72 17 70 12C60 9 50 10 44 11C41 16 35 16 33 11C26 9 20 10 17 14C14 19 8 18 7 13C5 14 2 13 2 10Z" fill="#fff" stroke="#8fb4d6" vector-effect="non-scaling-stroke"/></svg></span></a>
     <nav class="lk" aria-label="Redes"><a href="https://www.youtube.com/@mrpinguim_tv"><img class="ic" src="icone-youtube.svg" width="20" height="20" alt=""><span>YouTube</span></a><a href="https://github.com/MrPinguimBr"><img class="ic" src="icone-github.svg" width="20" height="20" alt=""><span>GitHub</span></a><a href="https://steamcommunity.com/id/mrpinguimbr/"><img class="ic" src="icone-steam.svg" width="20" height="20" alt=""><span>Steam</span></a></nav></div>
   <nav class="in tabs" aria-label="Seções"><a href="#inicio">Início</a><a href="#videos">Vídeos</a><a href="#jogos">Jogos</a><a href="#projetos">Projetos</a><a href="#construcao">Em obras</a><a href="#discord">Discord</a></nav>
   <div class="find"><div class="in"><form id="f" role="search"><input id="busca" type="search" placeholder="Buscar projetos e vídeos" aria-label="Buscar projetos e vídeos" autocomplete="off"><button class="b">Buscar</button></form></div></div>
@@ -246,7 +251,7 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
 footer{position:relative;border-top:1px solid var(--bd);background:var(--box);text-align:center;padding:12px 0 22px}
 footer a{display:inline-block;padding:11px 9px;font-weight:700}
 </style>
-<footer><div class="in"><a href="#inicio">Início</a><a href="#videos">Vídeos</a><a href="#jogos">Jogos</a><a href="#projetos">Projetos</a><a href="#construcao">Em construção</a><a href="#discord">Discord</a><p>Site pessoal, sem vínculo com o YouTube ou o KamTape.</p></div></footer>
+<footer><div class="in"><a href="#inicio">Início</a><a href="#videos">Vídeos</a><a href="#jogos">Jogos</a><a href="#projetos">Projetos</a><a href="#construcao">Em construção</a><a href="#discord">Discord</a></div></footer>
 <script>
 {
   const $=i=>document.getElementById(i),P=$('player'),S=5,vs=[...document.querySelectorAll('.v')],T=vs.length*S;
