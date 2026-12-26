@@ -46,7 +46,7 @@ header{background:#fff}
 </style>
 <header>
   <div class="in top"><a class="logo" href="#inicio">Project Club</a>
-    <nav class="lk" aria-label="Redes"><a href="https://www.youtube.com/@mrpinguim_tv">YouTube</a><a href="https://github.com/MrPinguimBr">GitHub</a><a href="https://steamcommunity.com/id/mrpinguimbr/">Steam</a></nav></div>
+    <nav class="lk" aria-label="Redes"><a href="https://www.youtube.com/@mrpinguim_tv"><img class="ic" src="icone-youtube.svg" width="20" height="20" alt=""><span>YouTube</span></a><a href="https://github.com/MrPinguimBr"><img class="ic" src="icone-github.svg" width="20" height="20" alt=""><span>GitHub</span></a><a href="https://steamcommunity.com/id/mrpinguimbr/"><img class="ic" src="icone-steam.svg" width="20" height="20" alt=""><span>Steam</span></a></nav></div>
   <nav class="in tabs" aria-label="Seções"><a href="#inicio">Início</a><a href="#videos">Vídeos</a><a href="#jogos">Jogos</a><a href="#projetos">Projetos</a><a href="#construcao">Em obras</a><a href="#discord">Discord</a></nav>
   <div class="find"><div class="in"><form id="f" role="search"><input id="busca" type="search" placeholder="Buscar projetos e vídeos" aria-label="Buscar projetos e vídeos" autocomplete="off"><button class="b">Buscar</button></form></div></div>
 </header>
@@ -101,7 +101,8 @@ header{background:#fff}
 @media(max-width:760px){.pl{grid-template-columns:1fr}.fila ol{position:static;max-height:232px}}
 </style>
 <style>
-:is([data-v=jogos],[data-v=videos]) :is(.faixa,.cab,#player,.cols),[data-v=busca] :is(.faixa,.cab,#player,.inf,.assistir,.ordem),:is([data-v=inicio],[data-v=videos]) #jogos,:is([data-v=inicio],[data-v=jogos]) #videos{display:none}
+main:not([data-v=inicio]) :is(.faixa,.cab,#player),:is([data-v=jogos],[data-v=videos]) .cols,[data-v=busca] :is(.inf,.assistir,.ordem),main:not([data-v=jogos],[data-v=busca]) #jogos,main:not([data-v=videos],[data-v=busca]) #videos,
+[data-v=projetos] :is(.inf,#construcao),[data-v=construcao] :is(.inf,#projetos),[data-v=discord] :is(.cols>div,.inf>:not(#discord)),main:not([data-v=projetos]) .so-proj,main:not([data-v=discord]) .so-disc{display:none}
 #videos>h2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px}
 #videos>h2 span{font-size:14px;font-weight:400;color:#444}
 .assistir{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding:14px;background:#fff;border-bottom:1px dashed #9db4cc}
@@ -129,7 +130,17 @@ header{background:#fff}
 .vi h3{margin:9px 0 4px;font-size:16px;line-height:1.25}
 .vi p{font-size:14px;color:#555}
 @media(max-width:760px){.assistir{grid-template-columns:minmax(0,1fr)}.tv{grid-template-columns:repeat(2,minmax(0,1fr))}.vi{padding:12px 8px}.ordem{padding-inline:4px}.ordem button{padding-inline:5px;font-size:14px;white-space:nowrap}}
-[data-v=busca] .cols{grid-template-columns:1fr}
+.ic{width:20px;height:20px;margin-right:6px;vertical-align:-4px}
+.inf .ic{width:16px;height:16px;vertical-align:-3px}
+@media(max-width:460px){.lk a{min-width:44px;text-align:center}.lk .ic{width:24px;height:24px;margin:0;vertical-align:middle}.lk span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
+.so-proj{padding:14px}
+.casa{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px dashed #9db4cc}
+.casa img{display:block;width:100%;height:auto;border-radius:50%}
+.casa h3{font-size:22px;margin-bottom:6px}
+[data-v=discord] .club p{font-size:17px;max-width:62ch}
+@media(min-width:761px){[data-v=construcao] #construcao{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}[data-v=construcao] #construcao>h2{grid-column:1/-1}}
+@media(max-width:460px){.casa{grid-template-columns:96px minmax(0,1fr);gap:12px}}
 .canal{min-height:70vh}
 .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .v.jogo[hidden]{display:none}
@@ -207,13 +218,14 @@ header{background:#fff}
   <div class="cols">
     <aside class="inf">
       <div class="box"><h2>Perfil</h2><p class="t">Faço recompilações de jogos, apps para Linux, um RPG de mesa e um bot de Discord. Também tenho um canal no YouTube e o servidor Project Club™.</p>
-        <dl><div><dt>Nome</dt><dd>Mr. Pinguim</dd></div><div><dt>YouTube</dt><dd><a href="https://www.youtube.com/@mrpinguim_tv">@mrpinguim_tv</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/MrPinguimBr">MrPinguimBr</a></dd></div><div><dt>Steam</dt><dd><a href="https://steamcommunity.com/id/mrpinguimbr/">mrpinguimbr</a></dd></div><div><dt>Projetos</dt><dd>9</dd></div></dl></div>
+        <dl><div><dt>Nome</dt><dd>Mr. Pinguim</dd></div><div><dt><img class="ic" src="icone-youtube.svg" width="20" height="20" alt="">YouTube</dt><dd><a href="https://www.youtube.com/@mrpinguim_tv">@mrpinguim_tv</a></dd></div><div><dt><img class="ic" src="icone-github.svg" width="20" height="20" alt="">GitHub</dt><dd><a href="https://github.com/MrPinguimBr">MrPinguimBr</a></dd></div><div><dt><img class="ic" src="icone-steam.svg" width="20" height="20" alt="">Steam</dt><dd><a href="https://steamcommunity.com/id/mrpinguimbr/">mrpinguimbr</a></dd></div><div><dt>Projetos</dt><dd>9</dd></div></dl></div>
       <section class="box"><h2>Links</h2><div class="links"><a href="https://especulamente.com.br"><img src="especulamente-1.png" width="633" height="110" alt="especulamente: banner azul com personagem segurando uma flor azul"></a><a href="https://especulamente.com.br"><img src="especulamente-2.png" width="633" height="110" alt="especulamente.com.br: banner preto e branco com desenhos nas letras"></a><a href="https://orkut.pw/"><img src="yorgut.png" width="633" height="110" alt="Yorgut beta: amigos, recados e comunidades"></a></div></section>
-      <section class="box club" id="discord"><h2>Project Club™</h2><div class="t"><p>O servidor no Discord do canal e dos projetos, com espaço para jogos e cultura underground. É a casa do Robbie.</p><p>O convite entra aqui em breve.</p></div></section>
+      <section class="box club" id="discord"><h2>Project Club™</h2><div class="t"><p>O servidor no Discord do canal e dos projetos, com espaço para jogos e cultura underground. É a casa do Robbie.</p><p>O convite entra aqui em breve.</p><div class="casa so-disc"><img src="robbie-disco.jpg" alt="Robbie, o bot do servidor"><div><h3><a href="https://github.com/MrPinguimBr/projectclubbot">Robbie</a></h3><p>O bot do servidor: perfis com temas, clubes, loja, níveis, missões e minigames.</p></div></div></div></section>
     </aside>
     <div>
       <section class="box" id="projetos"><h2>Projetos no ar</h2>
         <article class="v" data-c="linear-gradient(#5fc4f5,#0a5fa8)" data-art="art"><div><h3><a href="https://github.com/MrPinguimBr/projectclubbot">Robbie</a></h3><p>O bot do Project Club™. Traz de volta o clima das redes sociais antigas: perfis com temas, clubes, loja, níveis, missões e minigames.</p><small>Tags: Discord, bot, JavaScript</small></div></article>
+        <p class="so-proj">LittleBigPlanet Collection e Arcade GDX estão na página <a href="#jogos">Jogos</a>. O que ainda não saiu está em <a href="#construcao">Em obras</a>.</p>
       </section>
       <section class="box" id="construcao"><h2>Em construção</h2>
         <article class="v" data-c="linear-gradient(#555b6e,#14161f)"><div><h3>BLACKOUT</h3><p>Sistema de RPG de fantasia urbana, com um compêndio de espécies, classes e ficha de personagem.</p><small>Tags: RPG de mesa, compêndio</small></div></article>
@@ -269,16 +281,17 @@ footer a{display:inline-block;padding:11px 9px;font-weight:700}
   document.querySelectorAll('.ordem button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;document.querySelectorAll('.ordem button').forEach(c=>c.setAttribute('aria-pressed',c===b));$('tv').append(...[...vi].sort((x,y)=>k==='o'?x.dataset.o-y.dataset.o:y.dataset[k]-x.dataset[k]))});
   escolhe(vi[0]);
   vs.forEach((v,i)=>{
-    const h=v.querySelector('h3').textContent,a=thumb('button',v.dataset.c,i);a.setAttribute('aria-label','Ver '+h+' no player');a.onclick=()=>{go(i);P.scrollIntoView({block:'center'})};if(!v.closest('#jogos'))v.prepend(a);
+    const h=v.querySelector('h3').textContent,a=thumb('button',v.dataset.c,i);a.setAttribute('aria-label','Ver '+h+' no player');a.onclick=()=>{const ver=()=>{go(i);P.scrollIntoView({block:'center'})};if($('main').dataset.v==='inicio')return ver();$('busca').value='';busca();if(TELAS[location.hash.slice(1)]){addEventListener('hashchange',()=>setTimeout(ver),{once:true});location.hash='inicio'}else ver()};if(!v.closest('#jogos'))v.prepend(a);
     const li=document.createElement('li'),b=document.createElement('button');b.className='s';b.append(thumb('span',v.dataset.c,i),h);b.onclick=()=>go(i);li.append(b);$('fila').append(li)});
   $('seek').max=T;$('seek').oninput=e=>{t=+e.target.value;draw()};
   $('tela').onclick=$('pp').onclick=toggle;
   let last=performance.now();setInterval(()=>{const n=performance.now();if(on){t=Math.min(T,t+(n-last)/1000);if(t>=T)on=false;draw()}last=n},100);
   const n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const rota=()=>{const h=location.hash.slice(1),v=h==='jogos'||h==='videos'?h:'inicio';$('main').dataset.v=v;
+  const TELAS={videos:'Vídeos',jogos:'Jogos',projetos:'Projetos',construcao:'Em obras',discord:'Discord'};
+  const rota=()=>{const h=location.hash.slice(1),v=TELAS[h]?h:'inicio';$('main').dataset.v=v;document.title=(TELAS[v]?TELAS[v]+' - ':'')+'Project Club';
     document.querySelectorAll('.tabs a').forEach(a=>{const y=a.hash==='#'+v;y?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
     if(v!=='inicio'&&on)toggle();medir()};
-  const ir=()=>{const h=location.hash.slice(1);rota();if(['projetos','construcao','discord'].includes(h))$(h).scrollIntoView();else scrollTo(0,0)};
+  const ir=()=>{rota();scrollTo(0,0)};
   addEventListener('hashchange',ir);
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){$('busca').value='';busca();setTimeout(ir)}});
   const busca=()=>{const q=n($('busca').value.trim());if(q){$('main').dataset.v='busca';medir()}else rota();let k=0;[...vs,...vi].forEach(v=>{const y=n(v.textContent).includes(q);v.hidden=!y;k+=y});for(const s of['videos','jogos','projetos','construcao'])$(s).hidden=!$(s).querySelector(':is(.v,.vi):not([hidden])');$('nada').hidden=k>0};
@@ -301,9 +314,9 @@ footer a{display:inline-block;padding:11px 9px;font-weight:700}
     p.onpointerup=p.onpointercancel=e=>{if(e.pointerType==='touch'){if(e.type==='pointerup'&&Math.hypot(e.clientX-ini.x,e.clientY-ini.y)<8)o.on=!o.on&&sobre(e)}else o.on=sobre(e);d=null;p.classList.remove('pega')};
     p.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(!k)return;e.preventDefault();o.v+=k*120};
     return o});
-  let ant=0,anda=false;
-  const quadro=n=>{if(['inicio','videos'].includes($('main').dataset.v)){anda=false;return}const dt=Math.min(.05,(n-ant)/1000);ant=n;discos.forEach(o=>o.passo(dt));requestAnimationFrame(quadro)};
-  const medir=()=>{if(!anda&&!['inicio','videos'].includes($('main').dataset.v)){anda=true;ant=performance.now();requestAnimationFrame(quadro)}};
+  let ant=0,anda=false;const tem3d=()=>['jogos','busca'].includes($('main').dataset.v);
+  const quadro=n=>{if(!tem3d()){anda=false;return}const dt=Math.min(.05,(n-ant)/1000);ant=n;discos.forEach(o=>o.passo(dt));requestAnimationFrame(quadro)};
+  const medir=()=>{if(!anda&&tem3d()){anda=true;ant=performance.now();requestAnimationFrame(quadro)}};
   video();ir();
 }
 </script>
