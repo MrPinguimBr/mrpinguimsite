@@ -43,11 +43,11 @@ if(!['/','/index.html'].includes(location.pathname))location.replace('/'+locatio
   let last=performance.now();setInterval(()=>{const n=performance.now();if(on){t=Math.min(T,t+(n-last)/1000);if(t>=T)on=false;draw()}last=n},100);
   const n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   // Anúncios: trocam sozinhos a cada 20 s e param com o mouse em cima
-  const ads=[...document.querySelectorAll('.ad')],slot=$('slot');let na=Math.floor(Math.random()*ads.length);
-  const mostraAd=()=>ads.forEach((a,i)=>a.classList.toggle('vai',i===na));
-  const proxAd=()=>{na=(na+1)%ads.length;mostraAd()};
-  mostraAd();
-  setInterval(()=>{if(!document.hidden&&!slot.matches(':hover,:focus-within'))proxAd()},20000);
+  const cartazes=[...document.querySelectorAll('.cartaz')],mural=$('mural');let na=Math.floor(Math.random()*cartazes.length);
+  const mostraCartaz=()=>cartazes.forEach((a,i)=>a.classList.toggle('vai',i===na));
+  const proxCartaz=()=>{na=(na+1)%cartazes.length;mostraCartaz()};
+  mostraCartaz();
+  setInterval(()=>{if(!document.hidden&&!mural.matches(':hover,:focus-within'))proxCartaz()},20000);
   // Banners do Project Club: trocam a cada visita à página e a cada clique
   let nb=0;try{const x=+localStorage.getItem('banner');if(Number.isInteger(x)&&x>0&&x<5)nb=x}catch{}
   const trocaBanner=()=>{nb=nb%4+1;$('bani').src='pc-'+nb+'.jpg';new Image().src='pc-'+(nb%4+1)+'.jpg';try{localStorage.setItem('banner',nb)}catch{}};

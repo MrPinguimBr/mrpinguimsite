@@ -239,12 +239,12 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
 .links a:hover img{outline:2px solid #ff7a00}
 .club .t{padding:14px 12px;background:#fffbe6}
 .club p+p{margin-top:8px;font-weight:700}
-.ads>h2{padding:6px 12px;font-size:15px}
-.slot{position:relative;height:280px;background:#fff}
-.ad{position:absolute;inset:0;background:#fff;visibility:hidden}
-.ad.vai{visibility:visible}
-.ad img{display:block;width:100%;height:100%;object-fit:contain}
-.ad.ciborgue{background:#060906}.ad.pubert{background:#e8e0d5}.ad.yorgut{background:#bfcdea}
+.mural-t{padding:6px 12px;font-size:15px}
+.mural{position:relative;height:280px;background:#fff}
+.cartaz{position:absolute;inset:0;background:#fff;visibility:hidden}
+.cartaz.vai{visibility:visible}
+.cartaz img{display:block;width:100%;height:100%;object-fit:contain}
+.cartaz.ciborgue{background:#060906}.cartaz.pubert{background:#e8e0d5}.cartaz.yorgut{background:#bfcdea}
 @media(max-width:760px){.cols{grid-template-columns:1fr}.inf{order:2}}
 @media(max-width:460px){.v{grid-template-columns:104px 1fr;gap:11px}}
 </style>
@@ -264,12 +264,12 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
         <figure><img loading="lazy" src="robbie-missoes.webp" width="900" height="596" alt="Quadro de missões diárias, semanais e da comunidade"><figcaption><b>Missões</b>Tem as do dia, as da semana e uma que o servidor inteiro cumpre junto.</figcaption></figure>
         <figure><img loading="lazy" src="robbie-loja.webp" width="900" height="506" alt="Loja do Robbie com temas e cores"><figcaption><b>Loja do Robbie</b>Troque moedas e gemas por temas de perfil e cores para o nome.</figcaption></figure>
       </div><p class="lead mais"><b>Também tem:</b> jukebox para tocar música na call, clubes, ranking, recados e depoimentos. O código do Robbie está no <a href="https://github.com/MrPinguimBr/projectclubbot">GitHub</a>.</p></section>
-      <section class="box ads"><h2>Anúncios</h2><div class="slot" id="slot">
-        <a class="ad yorgut" href="https://orkut.pw/"><img src="ad-yorgut.webp" alt="Yorgut: seus amigos estão em 2005, só falta você. Entre em orkut.pw"></a>
-        <div class="ad larp"><img src="ad-larp.webp" alt="LARP Award: roseta azul e amarela desenhada à mão"></div>
-        <div class="ad ciborgue"><img src="ad-ciborgue.webp" alt="Rosto sorridente meio humano, meio robô, com código verde ao fundo"></div>
-        <div class="ad ytp"><img src="ad-ytp.webp" alt="YouTube Poop"></div>
-        <div class="ad pubert"><img src="ad-pubert.webp" alt="Kid named Pubert: cartaz com um macaco"></div>
+      <section class="box"><h2 class="mural-t">Anúncios</h2><div class="mural" id="mural">
+        <a class="cartaz yorgut" href="https://orkut.pw/"><img src="mural-yorgut.webp" alt="Yorgut: seus amigos estão em 2005, só falta você. Entre em orkut.pw"></a>
+        <div class="cartaz larp"><img src="mural-larp.webp" alt="LARP Award: roseta azul e amarela desenhada à mão"></div>
+        <div class="cartaz ciborgue"><img src="mural-ciborgue.webp" alt="Rosto sorridente meio humano, meio robô, com código verde ao fundo"></div>
+        <div class="cartaz ytp"><img src="mural-ytp.webp" alt="YouTube Poop"></div>
+        <div class="cartaz pubert"><img src="mural-pubert.webp" alt="Kid named Pubert: cartaz com um macaco"></div>
       </div></section>
     </aside>
     <div>
@@ -294,6 +294,6 @@ footer{position:relative;border-top:1px solid var(--bd);background:var(--box);te
 footer a{display:inline-block;padding:11px 9px;font-weight:700}
 </style>
 <footer><div class="in"><a href="#inicio">Início</a><a href="#comunidade">Comunidade</a><a href="#videos">Vídeos</a><a href="#jogos">Jogos</a><a href="#projetos">Projetos</a><a href="#construcao">Em construção</a></div></footer>
-<script src="/app.js?v=5fc385ce1b"></script>
+<script src="/app.js?v=df87ee06b2"></script>
 </body>
 </html>
