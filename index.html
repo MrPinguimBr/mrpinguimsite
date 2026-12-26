@@ -220,6 +220,26 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
 .links a:hover img{outline:2px solid #ff7a00}
 .club .t{padding:14px 12px;background:#fffbe6}
 .club p+p{margin-top:8px;font-weight:700}
+.ads>h2{padding:6px 12px;font-size:15px}
+.slot{position:relative;height:238px;background:#fff}
+.ad{position:absolute;inset:0;display:grid;justify-items:center;align-content:center;gap:9px;width:100%;padding:12px;border:0;font:700 16px/1.25 Arial,Helvetica,sans-serif;text-align:center;cursor:pointer;visibility:hidden}
+.ad.vai{visibility:visible}
+.ad>*{grid-column:1}
+.ad big{font-size:27px;line-height:1.05;letter-spacing:-.02em}
+.ad i{padding:7px 14px;border-radius:4px;font-style:normal;text-decoration:underline}
+.ad img{display:block;width:104px;height:104px;object-fit:cover}
+.ad em{display:none;font-style:normal;font-size:20px;line-height:1.3}
+.ad.riu>:not(em){display:none}.ad.riu em{display:block}
+.a1{background:#ffea00;color:#111;border:6px dashed #d40000}.a1 big{color:#d40000}.a1 i{background:#d40000;color:#fff}
+.a2{background:linear-gradient(#7fd0ff,#e8f8ff);color:#0b3a6b}.a2 i{background:#0b3a6b;color:#fff}
+.a3{background:#111;color:#7dff6a;font-family:"Courier New",monospace}.a3 b{width:100%;height:20px;border:2px solid #7dff6a}.a3 b u{display:block;height:100%;width:99%;background:repeating-linear-gradient(90deg,#7dff6a 0 9px,#111 9px 12px);transform-origin:left;animation:ram 6s steps(12) infinite}.a3 i{background:#7dff6a;color:#111}
+.a4{background:#ff8a1f;color:#2a1200}.a4 img{border-radius:50%;border:4px solid #fff}.a4 i{background:#fff}
+.a1 big{animation:pisca 1s steps(1) infinite}
+@keyframes pisca{50%{color:#0033cc}}
+@keyframes ram{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.a1 big,.a3 b u{animation:none}}
+.adp{display:flex;justify-content:space-between;align-items:center;padding:0 4px 0 12px;border-top:1px solid var(--bd);background:var(--box);font-size:13px;color:#444}
+.adp button{min-height:44px;padding:0 8px;border:0;background:none;color:var(--link);font:700 13px Arial,Helvetica,sans-serif;text-decoration:underline;cursor:pointer}
 @media(max-width:760px){.cols{grid-template-columns:1fr}.inf{order:2}}
 @media(max-width:460px){.v{grid-template-columns:104px 1fr;gap:11px}}
 </style>
@@ -229,6 +249,12 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
         <dl><div><dt>Nome</dt><dd>Mr. Pinguim</dd></div><div><dt><img class="ic" src="icone-youtube.svg" width="20" height="20" alt="">YouTube</dt><dd><a href="https://www.youtube.com/@mrpinguim_tv">@mrpinguim_tv</a></dd></div><div><dt><img class="ic" src="icone-github.svg" width="20" height="20" alt="">GitHub</dt><dd><a href="https://github.com/MrPinguimBr">MrPinguimBr</a></dd></div><div><dt><img class="ic" src="icone-steam.svg" width="20" height="20" alt="">Steam</dt><dd><a href="https://steamcommunity.com/id/mrpinguimbr/">mrpinguimbr</a></dd></div><div><dt>Projetos</dt><dd>9</dd></div></dl></div>
       <section class="box"><h2>Links</h2><div class="links"><a href="https://especulamente.com.br"><img src="especulamente-1.png" width="633" height="110" alt="especulamente: banner azul com personagem segurando uma flor azul"></a><a href="https://especulamente.com.br"><img src="especulamente-2.png" width="633" height="110" alt="especulamente.com.br: banner preto e branco com desenhos nas letras"></a><a href="https://orkut.pw/"><img src="yorgut.png" width="633" height="110" alt="Yorgut beta: amigos, recados e comunidades"></a></div></section>
       <section class="box club" id="discord"><h2>Project Club™</h2><button class="ban so-disc" id="ban" aria-label="Trocar o banner do Project Club"><img id="bani" alt="Banner do Project Club"></button><div class="t"><p>O servidor no Discord do canal e dos projetos, com espaço para jogos e cultura underground. É a casa do Robbie.</p><p>O convite entra aqui em breve.</p><div class="casa so-disc"><img src="robbie-disco.jpg" alt="Robbie, o bot do servidor"><div><h3><a href="https://github.com/MrPinguimBr/projectclubbot">Robbie</a></h3><p>O bot do servidor: perfis com temas, clubes, loja, níveis, missões e minigames.</p></div></div></div></section>
+      <section class="box ads"><h2>Anúncios</h2><div class="slot" id="slot">
+        <button class="ad a1"><big>PARABÉNS!!!</big><span>Você é o visitante número 1.000.000 do Project Club</span><i>Pegar meu prêmio</i><em>Seu prêmio: um balde vazio. Retire no iglu mais próximo.</em></button>
+        <button class="ad a2"><img src="perfil.png" alt=""><span>Curso de digitação com nadadeiras</span><i>Quero aprender</i><em>dskjfh aksjdh! (Assinado: nosso melhor aluno.)</em></button>
+        <button class="ad a3"><big>BAIXE + RAM</big><span>512 MB grátis, direto da internet</span><b><u></u></b><i>Baixar memória</i><em>Erro: sem memória para baixar mais memória.</em></button>
+        <button class="ad a4"><img src="robbie-disco.jpg" alt=""><span>Vendo robô seminovo. Único dono, só responde no Discord.</span><i>Fazer proposta</i><em>O Robbie leu o anúncio e não gostou. Venda cancelada.</em></button>
+      </div><div class="adp"><span>Anúncios de mentirinha</span><button id="adn">Próximo</button></div></section>
     </aside>
     <div>
       <section class="box" id="projetos"><h2>Projetos no ar</h2>
@@ -295,6 +321,12 @@ footer a{display:inline-block;padding:11px 9px;font-weight:700}
   $('tela').onclick=$('pp').onclick=toggle;
   let last=performance.now();setInterval(()=>{const n=performance.now();if(on){t=Math.min(T,t+(n-last)/1000);if(t>=T)on=false;draw()}last=n},100);
   const n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  // Anúncios de mentirinha: trocam sozinhos; o clique mostra a piada
+  const ads=[...document.querySelectorAll('.ad')],slot=$('slot');let na=Math.floor(Math.random()*ads.length);
+  const mostraAd=()=>ads.forEach((a,i)=>{a.classList.toggle('vai',i===na);a.classList.remove('riu')});
+  const proxAd=()=>{na=(na+1)%ads.length;mostraAd()};
+  ads.forEach(a=>a.onclick=()=>a.classList.toggle('riu'));$('adn').onclick=proxAd;mostraAd();
+  if(!semMov.matches)setInterval(()=>{if(!document.hidden&&!slot.matches(':hover,:focus-within')&&!ads[na].classList.contains('riu'))proxAd()},7000);
   // Banners do Project Club: trocam a cada visita à página e a cada clique
   let nb=0;try{nb=+localStorage.getItem('banner')||0}catch{}
   const trocaBanner=()=>{nb=nb%4+1;$('bani').src='pc-'+nb+'.jpg';new Image().src='pc-'+(nb%4+1)+'.jpg';try{localStorage.setItem('banner',nb)}catch{}};
