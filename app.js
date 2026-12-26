@@ -52,13 +52,15 @@ if(!['/','/index.html'].includes(location.pathname))location.replace('/'+locatio
   let nb=0;try{const x=+localStorage.getItem('banner');if(Number.isInteger(x)&&x>0&&x<5)nb=x}catch{}
   const trocaBanner=()=>{nb=nb%4+1;$('bani').src='pc-'+nb+'.jpg';new Image().src='pc-'+(nb%4+1)+'.jpg';try{localStorage.setItem('banner',nb)}catch{}};
   $('ban').onclick=trocaBanner;
-  const TELAS={videos:'Vídeos',jogos:'Jogos',projetos:'Projetos',construcao:'Em obras',discord:'Discord'};
+  $('temab').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('temab').children)x.setAttribute('aria-pressed',x===b);$('temai').src='tema-'+b.dataset.t+'.webp';$('temai').alt='Perfil de exemplo no tema '+b.textContent};
+  const TELAS={videos:'Vídeos',jogos:'Jogos',projetos:'Projetos',construcao:'Em obras',comunidade:'Comunidade'};
+  if(location.hash==='#'+'discord')history.replaceState(null,'','#comunidade'); // link antigo
   const rota=()=>{const h=location.hash.slice(1),v=Object.hasOwn(TELAS,h)?h:'inicio';$('main').dataset.v=v;document.title=(TELAS[v]?TELAS[v]+' - ':'')+'Project Club';
     document.querySelectorAll('.tabs a').forEach(a=>{const y=a.hash==='#'+v;y?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
     if(v!=='inicio'&&on)toggle();medir()};
-  let antes='';const ir=()=>{rota();const v=$('main').dataset.v;if(v==='discord'&&antes!==v)trocaBanner();antes=v;scrollTo(0,0)};
+  let antes='';const ir=()=>{rota();const v=$('main').dataset.v;if(v==='comunidade'&&antes!==v)trocaBanner();antes=v;scrollTo(0,0)};
   addEventListener('hashchange',ir);
-  // Link direto (/#discord): o navegador rola até a seção ao carregar; volta para o topo
+  // Link direto (/#comunidade): o navegador rola até a seção ao carregar; volta para o topo
   if(location.hash)addEventListener('load',()=>{scrollTo(0,0);requestAnimationFrame(()=>setTimeout(()=>scrollTo(0,0)))});
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){$('busca').value='';busca();setTimeout(ir)}});
   const busca=()=>{const q=n($('busca').value.trim());if(q){$('main').dataset.v='busca';medir()}else rota();let k=0;[...vs,...vi].forEach(v=>{const y=n(v.textContent).includes(q);v.hidden=!y;k+=y});for(const s of['videos','jogos','projetos','construcao'])$(s).hidden=!$(s).querySelector(':is(.v,.vi):not([hidden])');$('nada').hidden=k>0};

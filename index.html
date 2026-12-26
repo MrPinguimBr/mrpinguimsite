@@ -49,11 +49,13 @@ header{background:#fff}
 .find form{display:flex;gap:7px;max-width:560px;margin:auto}
 .find input{flex:1;height:44px;padding:0 10px;border:1px solid #6f93b8;border-radius:2px;font:16px Arial,Helvetica,sans-serif;background:#fff;color:#111}
 @media(max-width:600px){.tabs{gap:2px}.tabs a{flex:1 1 auto;padding-inline:3px;font-size:13px}.lk a{padding-inline:8px}}
+@media(max-width:420px){.tabs a{padding-inline:2px;font-size:12px;letter-spacing:-.02em;white-space:nowrap}}
+@media(max-width:374px){.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.tabs a{font-size:13px;padding-block:11px!important}}
 </style>
 <header>
   <div class="in top"><a class="logo" href="#inicio">Project <span>Club<svg viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10C2 4 8 3 14 4C22 0 34 1 42 3C54 0 68 1 76 3C86 1 98 3 98 10C98 15 92 15 90 11C86 9 82 11 80 14C77 18 72 17 70 12C60 9 50 10 44 11C41 16 35 16 33 11C26 9 20 10 17 14C14 19 8 18 7 13C5 14 2 13 2 10Z" fill="#fff" stroke="#8fb4d6" vector-effect="non-scaling-stroke"/></svg></span></a>
     <nav class="lk" aria-label="Redes"><a href="https://www.youtube.com/@mrpinguim_tv"><img class="ic" src="icone-youtube.svg" width="20" height="20" alt=""><span>YouTube</span></a><a href="https://github.com/MrPinguimBr"><img class="ic" src="icone-github.svg" width="20" height="20" alt=""><span>GitHub</span></a><a href="https://steamcommunity.com/id/mrpinguimbr/"><img class="ic" src="icone-steam.svg" width="20" height="20" alt=""><span>Steam</span></a></nav></div>
-  <nav class="in tabs" aria-label="Seções"><a href="#inicio">Início</a><a href="#videos">Vídeos</a><a href="#jogos">Jogos</a><a href="#projetos">Projetos</a><a href="#construcao">Em obras</a><a href="#discord">Discord</a></nav>
+  <nav class="in tabs" aria-label="Seções"><a href="#inicio">Início</a><a href="#comunidade">Comunidade</a><a href="#videos">Vídeos</a><a href="#jogos">Jogos</a><a href="#projetos">Projetos</a><a href="#construcao">Em obras</a></nav>
   <div class="find"><div class="in"><form id="f" role="search"><input id="busca" type="search" placeholder="Buscar projetos e vídeos" aria-label="Buscar projetos e vídeos" autocomplete="off"><button class="b">Buscar</button></form></div></div>
 </header>
 
@@ -108,7 +110,7 @@ header{background:#fff}
 </style>
 <style>
 main:not([data-v=inicio]) :is(.faixa,.cab,#player),:is([data-v=jogos],[data-v=videos]) .cols,[data-v=busca] :is(.inf,.assistir,.ordem),main:not([data-v=jogos],[data-v=busca]) #jogos,main:not([data-v=videos],[data-v=busca]) #videos,
-[data-v=projetos] :is(.inf,#construcao),[data-v=construcao] :is(.inf,#projetos),[data-v=discord] :is(.cols>div,.inf>:not(#discord)),main:not([data-v=projetos]) .so-proj,main:not([data-v=discord]) .so-disc{display:none}
+[data-v=projetos] :is(.inf,#construcao),[data-v=construcao] :is(.inf,#projetos),[data-v=comunidade] :is(.cols>div,.inf>:not(#comunidade,.so-disc)),main:not([data-v=projetos]) .so-proj,main:not([data-v=comunidade]) .so-disc,[data-v=comunidade] .so-ini{display:none}
 #videos>h2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px}
 #videos>h2 span{font-size:14px;font-weight:400;color:#444}
 .assistir{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding:14px;background:#fff;border-bottom:1px dashed #9db4cc}
@@ -144,12 +146,28 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
 .ban{display:block;width:100%;padding:0;border:0;border-bottom:1px solid var(--bd);background:#cfe0f3;cursor:pointer}
 .ban img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover}
 .ban:focus-visible{outline:3px solid #ffb400;outline-offset:-3px}
-.casa{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;align-items:center;margin-top:16px;padding-top:16px;border-top:1px dashed #9db4cc}
-.casa img{display:block;width:100%;height:auto;border-radius:50%}
-.casa h3{font-size:22px;margin-bottom:6px}
-[data-v=discord] .club p{font-size:17px;max-width:62ch}
+.boas{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:center;padding:20px;background:#fffbe6}
+.boas h3{font-size:27px;line-height:1.12;margin-bottom:9px;letter-spacing:-.02em;text-wrap:balance}
+.boas p{font-size:17px;max-width:60ch}
+.conv{display:grid;justify-items:center;gap:10px;padding:14px;border:1px solid #e2cf86;border-radius:5px;background:#fff;text-align:center}
+.conv img{width:92px;height:92px;border-radius:50%;object-fit:cover}
+.conv p{margin:0;font-size:16px;font-weight:700}
+.lead{padding:14px 20px;font-size:16px}.mais{border-top:1px dashed #9db4cc}
+.tema{display:grid;grid-template-columns:minmax(0,1fr) 200px;border-top:1px solid var(--bd)}
+.tema img{display:block;width:100%;height:auto;background:#cfe0f3}
+.temas{display:grid;border-left:1px solid #bbb}
+.temas button{min-height:44px;padding:4px 12px;border:0;border-bottom:1px solid #ccc;background:#f6f6f6;color:var(--link);font:700 14px/1.2 Arial,Helvetica,sans-serif;text-align:left;cursor:pointer}
+.temas button:last-child{border-bottom:0}
+.temas button[aria-pressed=false]:hover{background:#fff}
+.temas button[aria-pressed=true]{background:#cfe0f3;color:#111}
+.faz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:20px}
+.faz figure{margin:0}
+.faz img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;padding:3px;border:1px solid #888;background:#fff}
+.faz figcaption{padding-top:9px;font-size:15px}.faz b{display:block;font-size:18px}
+.faz+.mais b{display:inline;font-size:inherit}
 @media(min-width:761px){[data-v=construcao] #construcao{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}[data-v=construcao] #construcao>h2{grid-column:1/-1}}
-@media(max-width:460px){.casa{grid-template-columns:96px minmax(0,1fr);gap:12px}}
+@media(max-width:760px){.boas{grid-template-columns:1fr;padding:16px;gap:16px}.boas h3{font-size:23px}.conv{grid-template-columns:64px 1fr;justify-items:start;align-items:center;text-align:left;padding:10px}.conv img{width:64px;height:64px}.lead{padding:13px 16px}.tema{grid-template-columns:1fr}.temas{grid-template-columns:1fr 1fr;border-left:0;border-top:1px solid #bbb}.temas button:nth-child(odd){border-right:1px solid #ccc}.faz{padding:16px}}
+@media(max-width:520px){.faz{grid-template-columns:1fr}}
 .canal{min-height:70vh}
 .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .v.jogo[hidden]{display:none}
@@ -237,7 +255,17 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
       <div class="box"><h2>Perfil</h2><p class="t">Faço recompilações de jogos, apps para Linux, um RPG de mesa e um bot de Discord. Também tenho um canal no YouTube e o servidor Project Club™.</p>
         <dl><div><dt>Nome</dt><dd>Mr. Pinguim</dd></div><div><dt><img class="ic" src="icone-youtube.svg" width="20" height="20" alt="">YouTube</dt><dd><a href="https://www.youtube.com/@mrpinguim_tv">@mrpinguim_tv</a></dd></div><div><dt><img class="ic" src="icone-github.svg" width="20" height="20" alt="">GitHub</dt><dd><a href="https://github.com/MrPinguimBr">MrPinguimBr</a></dd></div><div><dt><img class="ic" src="icone-steam.svg" width="20" height="20" alt="">Steam</dt><dd><a href="https://steamcommunity.com/id/mrpinguimbr/">mrpinguimbr</a></dd></div><div><dt>Projetos</dt><dd>9</dd></div></dl></div>
       <section class="box"><h2>Links</h2><div class="links"><a href="https://orkut.pw/"><img src="yorgut.png" width="633" height="110" alt="Yorgut beta: amigos, recados e comunidades"></a><a href="https://archive.org/"><img src="internet-archive.png" width="633" height="110" alt="Internet Archive: a biblioteca da internet antiga"></a></div></section>
-      <section class="box club" id="discord"><h2>Project Club™</h2><button class="ban so-disc" id="ban" aria-label="Trocar o banner do Project Club"><img id="bani" alt="Banner do Project Club"></button><div class="t"><p>O servidor no Discord do canal e dos projetos, com espaço para jogos e cultura underground. É a casa do Robbie.</p><p>O convite entra aqui em breve.</p><div class="casa so-disc"><img src="robbie-disco.jpg" alt="Robbie, o bot do servidor"><div><h3><a href="https://github.com/MrPinguimBr/projectclubbot">Robbie</a></h3><p>O bot do servidor: perfis com temas, clubes, loja, níveis, missões e minigames.</p></div></div></div></section>
+      <section class="box club" id="comunidade"><h2>Project Club™</h2><button class="ban so-disc" id="ban" aria-label="Trocar o banner do Project Club"><img id="bani" alt="Banner do Project Club"></button><div class="t so-ini"><p>O servidor no Discord do canal e dos projetos, com espaço para jogos e cultura underground. É a casa do Robbie.</p><p><a href="#comunidade">Conhecer a comunidade</a></p></div>
+        <div class="boas so-disc"><div><h3>O ponto de encontro do canal e dos projetos</h3><p>Um servidor no Discord com espaço para jogos e cultura underground. Quem cuida da casa é o Robbie, um bot feito só para ele, no clima das redes sociais antigas.</p></div>
+        <div class="conv"><img src="robbie-disco.jpg" alt="Robbie, o bot do servidor"><p>O convite entra aqui em breve.</p></div></div></section>
+      <section class="box so-disc" id="temas"><h2>Um perfil com a sua cara</h2><p class="lead">Cada pessoa tem um perfil com amigos, recados, conquistas e nível. São dez temas; escolha um para ver.</p>
+        <div class="tema"><img id="temai" src="tema-rede2005.webp" width="1200" height="675" alt="Perfil de exemplo no tema Rede 2005"><div class="temas" id="temab" role="group" aria-label="Temas de perfil"><button data-t="rede2005" aria-pressed="true">Rede 2005</button><button data-t="janela" aria-pressed="false">Janela 2002</button><button data-t="mensageiro" aria-pressed="false">Mensageiro</button><button data-t="comunidade" aria-pressed="false">Vizinhança</button><button data-t="zine" aria-pressed="false">Zine de porão</button><button data-t="terminal" aria-pressed="false">Terminal</button><button data-t="madrugada" aria-pressed="false">Madrugada online</button><button data-t="fliperama" aria-pressed="false">Fliperama</button><button data-t="diario" aria-pressed="false">Diário secreto</button><button data-t="teatro" aria-pressed="false">Teatro de Papel</button></div></div></section>
+      <section class="box so-disc"><h2>O que tem para fazer</h2><div class="faz">
+        <figure><img loading="lazy" src="robbie-minigames.webp" width="900" height="506" alt="Menu de minigames do Robbie"><figcaption><b>Minigames</b>Caça ao tesouro, palavra secreta, jogo da memória e blackjack. Valem moedas, e perder não custa nada.</figcaption></figure>
+        <figure><img loading="lazy" src="robbie-bau.webp" width="900" height="506" alt="Mega-baú aberto com moedas e gemas"><figcaption><b>Baú diário</b>Um baú grátis por dia. Abrir cinco dias seguidos rende um mega-baú.</figcaption></figure>
+        <figure><img loading="lazy" src="robbie-missoes.webp" width="900" height="596" alt="Quadro de missões diárias, semanais e da comunidade"><figcaption><b>Missões</b>Tem as do dia, as da semana e uma que o servidor inteiro cumpre junto.</figcaption></figure>
+        <figure><img loading="lazy" src="robbie-loja.webp" width="900" height="506" alt="Loja do Robbie com temas e cores"><figcaption><b>Loja do Robbie</b>Troque moedas e gemas por temas de perfil e cores para o nome.</figcaption></figure>
+      </div><p class="lead mais"><b>Também tem:</b> jukebox para tocar música na call, clubes, ranking, recados e depoimentos. O código do Robbie está no <a href="https://github.com/MrPinguimBr/projectclubbot">GitHub</a>.</p></section>
       <section class="box ads"><h2>Anúncios</h2><div class="slot" id="slot">
         <a class="ad yorgut" href="https://orkut.pw/"><img src="ad-yorgut.webp" alt="Yorgut: seus amigos estão em 2005, só falta você. Entre em orkut.pw"></a>
         <div class="ad larp"><img src="ad-larp.webp" alt="LARP Award: roseta azul e amarela desenhada à mão"></div>
@@ -267,7 +295,7 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
 footer{position:relative;border-top:1px solid var(--bd);background:var(--box);text-align:center;padding:12px 0 22px}
 footer a{display:inline-block;padding:11px 9px;font-weight:700}
 </style>
-<footer><div class="in"><a href="#inicio">Início</a><a href="#videos">Vídeos</a><a href="#jogos">Jogos</a><a href="#projetos">Projetos</a><a href="#construcao">Em construção</a><a href="#discord">Discord</a></div></footer>
-<script src="/app.js?v=4cc93e52af"></script>
+<footer><div class="in"><a href="#inicio">Início</a><a href="#comunidade">Comunidade</a><a href="#videos">Vídeos</a><a href="#jogos">Jogos</a><a href="#projetos">Projetos</a><a href="#construcao">Em construção</a></div></footer>
+<script src="/app.js?v=fbd1e280a8"></script>
 </body>
 </html>
