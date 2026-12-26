@@ -47,6 +47,8 @@ if(!['/','/index.html'].includes(location.pathname))location.replace('/'+locatio
   const mostraCartaz=()=>cartazes.forEach((a,i)=>a.classList.toggle('vai',i===na));
   const proxCartaz=()=>{na=(na+1)%cartazes.length;mostraCartaz()};
   mostraCartaz();
+  // Clicar passa para o próximo; o do Yorgut também abre o orkut.pw
+  mural.onclick=e=>{const a=e.target.closest('.cartaz');if(!a)return;const teclado=a.matches(':focus-visible');proxCartaz();if(teclado)cartazes[na].focus()};
   setInterval(()=>{if(!document.hidden&&!mural.matches(':hover,:focus-within'))proxCartaz()},20000);
   // Banners do Project Club: trocam a cada visita à página e a cada clique
   let nb=0;try{const x=+localStorage.getItem('banner');if(Number.isInteger(x)&&x>0&&x<5)nb=x}catch{}

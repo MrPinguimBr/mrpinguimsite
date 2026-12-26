@@ -67,11 +67,6 @@ header{background:#fff}
 .cena div{position:absolute;left:50%;top:0;width:max(100vw,177.78vh);height:100%;translate:-50% 0}
 .cena .farol{left:40.6%;width:4.27%;margin-top:.35%}
 .cena img{position:absolute;left:0;top:0;width:100%;height:auto;will-change:transform}
-.cab{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:12px}
-.cab img{width:92px;height:92px;object-fit:cover;object-position:top;border:1px solid #999;padding:3px;background:#fff}
-.cab div{flex:1 1 240px}
-.cab h1{font-size:clamp(28px,4.500vw,38px);line-height:1.05;letter-spacing:-.02em}
-.cab p{margin-top:6px;color:#444}
 .pl{display:grid;grid-template-columns:minmax(0,1fr) 300px;background:#e9e9e9}
 .play{display:flex;flex-direction:column;background:#000}
 .tela{position:relative;flex:1;aspect-ratio:16/9;overflow:hidden;border:0;padding:0;width:100%;cursor:pointer;color:#fff;text-align:left;font:inherit;background:linear-gradient(170deg,#fff5,#fff0 46%),var(--c)}
@@ -109,7 +104,7 @@ header{background:#fff}
 @media(max-width:760px){.pl{grid-template-columns:1fr}.fila ol{position:static;max-height:232px}}
 </style>
 <style>
-main:not([data-v=inicio]) :is(.faixa,.cab,#player),:is([data-v=jogos],[data-v=videos]) .cols,[data-v=busca] :is(.inf,.assistir,.ordem),main:not([data-v=jogos],[data-v=busca]) #jogos,main:not([data-v=videos],[data-v=busca]) #videos,
+main:not([data-v=inicio]) :is(.faixa,#player),:is([data-v=jogos],[data-v=videos]) .cols,[data-v=busca] :is(.inf,.assistir,.ordem),main:not([data-v=jogos],[data-v=busca]) #jogos,main:not([data-v=videos],[data-v=busca]) #videos,
 [data-v=projetos] :is(.inf,#construcao),[data-v=construcao] :is(.inf,#projetos),[data-v=comunidade] :is(.cols>div,.inf>:not(#comunidade,.so-disc)),main:not([data-v=projetos]) .so-proj,main:not([data-v=comunidade]) .so-disc,[data-v=comunidade] .so-ini{display:none}
 #videos>h2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px}
 #videos>h2 span{font-size:14px;font-weight:400;color:#444}
@@ -208,8 +203,7 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
         <article class="v jogo" data-c="linear-gradient(#e85a5a,#8f0f1a)"><div class="palco" id="p-gdx" tabindex="0" role="group" aria-label="Disco 3D de Arcade GDX. Gira com o mouse em cima, com um toque ou ao receber o foco."><div class="giro"><u style="transform:translateZ(-2px)"></u><u style="transform:translateZ(-1px)"></u><u style="transform:translateZ(0px)"></u><u style="transform:translateZ(1px)"></u><u style="transform:translateZ(2px)"></u><div class="cd costa"></div><div class="cd frente "></div></div></div>
           <div class="txt"><h3><a href="https://github.com/MrPinguimBr/arcade-gdx">Arcade GDX</a></h3><p>Loader e launcher para jogar a sua própria cópia de Mario Kart Arcade GP DX no Linux e no Windows, com cartões virtuais offline.</p><small><b>Pausado na versão 1.0.23.</b> Tags: arcade, Linux, Windows</small></div></article>
   </div></section>
-  <div class="faixa"><img src="logo.webp" width="1140" height="280" alt="Mr Pinguim TV"></div>
-  <div class="box cab"><img src="perfil.png" alt="Foto de perfil: pinguim azul de smoking e gravata-borboleta"><div><h1>Mr. Pinguim</h1><p>Recompilações de jogos, apps para Linux, RPG de mesa e bot de Discord.</p></div><a class="b y" href="https://www.youtube.com/@mrpinguim_tv">Inscrever-se no YouTube</a></div>
+  <h1 class="faixa"><img src="logo.webp" width="1140" height="280" alt="Mr Pinguim TV"></h1>
   <section class="box pl video" id="player" aria-label="Player">
     <div class="play"><a class="vid" id="vid" href="https://www.youtube.com/watch?v=y5v2deZSYLI" target="_blank" rel="noopener" aria-label="Assistir Meu Primeiro Vídeo no YouTube"><img src="video-capa.jpg" alt="Capa do vídeo: troféu dourado com o número 1 e o texto Meu Primeiro Vídeo"><i></i></a><div class="ctl vc"><b>Meu Primeiro Vídeo</b><a href="https://www.youtube.com/watch?v=y5v2deZSYLI" target="_blank" rel="noopener">Assistir no YouTube</a></div><button class="tela" id="tela" aria-label="Tocar ou pausar a apresentação"><div class="cd"></div><span><b id="t1">LittleBigPlanet Collection</b><em id="t2">No ar</em></span><i></i></button>
       <div class="ctl"><button id="pp" aria-label="Tocar ou pausar"></button><input id="seek" type="range" min="0" max="45" step="0.1" value="0" aria-label="Posição"><output id="tempo">0:00 / 0:45</output></div></div>
@@ -223,6 +217,7 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
 .inf dl div:last-child{border:0}
 .inf dt{color:#555}.inf dd{font-weight:700;text-align:right;overflow-wrap:anywhere}
 .inf .t{padding:12px;background:var(--box);border-bottom:1px solid var(--bd)}
+.inf .t .b{display:flex;margin-top:12px}
 .v{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:14px 12px;border-bottom:1px dashed #9db4cc}
 .v:last-of-type{border:0}
 .v[hidden]{display:none}
@@ -242,6 +237,8 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
 .mural-t{padding:6px 12px;font-size:15px}
 .mural{position:relative;height:280px;background:#fff}
 .cartaz{position:absolute;inset:0;background:#fff;visibility:hidden}
+button.cartaz{width:100%;height:100%;padding:0;border:0;cursor:pointer}
+.cartaz:focus-visible{outline-offset:-3px}
 .cartaz.vai{visibility:visible}
 .cartaz img{display:block;width:100%;height:100%;object-fit:contain}
 .cartaz.ciborgue{background:#060906}.cartaz.pubert{background:#e8e0d5}.cartaz.yorgut{background:#bfcdea}
@@ -250,9 +247,9 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
 </style>
   <div class="cols">
     <aside class="inf">
-      <div class="box"><h2>Perfil</h2><p class="t">Faço recompilações de jogos, apps para Linux, um RPG de mesa e um bot de Discord. Também tenho um canal no YouTube e o servidor Project Club™.</p>
+      <div class="box"><h2>Perfil</h2><p class="t">Faço recompilações de jogos, apps para Linux, um RPG de mesa e um bot de Discord. Também tenho um canal no YouTube e o servidor Project Club™.<a class="b y" href="https://www.youtube.com/@mrpinguim_tv">Inscrever-se no YouTube</a></p>
         <dl><div><dt>Nome</dt><dd>Mr. Pinguim</dd></div><div><dt><img class="ic" src="icone-youtube.svg" width="20" height="20" alt="">YouTube</dt><dd><a href="https://www.youtube.com/@mrpinguim_tv">@mrpinguim_tv</a></dd></div><div><dt><img class="ic" src="icone-github.svg" width="20" height="20" alt="">GitHub</dt><dd><a href="https://github.com/MrPinguimBr">MrPinguimBr</a></dd></div><div><dt><img class="ic" src="icone-steam.svg" width="20" height="20" alt="">Steam</dt><dd><a href="https://steamcommunity.com/id/mrpinguimbr/">mrpinguimbr</a></dd></div><div><dt>Projetos</dt><dd>9</dd></div></dl></div>
-      <section class="box"><h2>Links</h2><div class="links"><a href="https://orkut.pw/"><img src="yorgut.png" width="633" height="110" alt="Yorgut beta: amigos, recados e comunidades"></a><a href="https://archive.org/"><img src="internet-archive.png" width="633" height="110" alt="Internet Archive: a biblioteca da internet antiga"></a><a href="https://old.reddit.com/"><img src="old-reddit.webp" width="633" height="110" alt="old reddit: o Reddit com a cara de antes"></a><a href="https://forum.frutigeraeroarchive.org/"><img src="frutiger-aero.webp" width="633" height="110" alt="Fórum do Frutiger Aero Archive"></a><a href="https://neocities.org/"><img src="neocities.webp" width="633" height="110" alt="Neocities: crie seu próprio site grátis"></a></div></section>
+      <section class="box"><h2>Links</h2><div class="links"><a href="https://orkut.pw/"><img src="yorgut.png" width="633" height="110" alt="Yorgut beta: amigos, recados e comunidades"></a><a href="https://archive.org/"><img src="internet-archive.png" width="633" height="110" alt="Internet Archive: a biblioteca da internet antiga"></a></div></section>
       <section class="box club" id="comunidade"><h2>Project Club™</h2><button class="ban so-disc" id="ban" aria-label="Trocar o banner do Project Club"><img id="bani" alt="Banner do Project Club"></button><div class="t so-ini"><p>O servidor no Discord do canal e dos projetos, com espaço para jogos e cultura underground. É a casa do Robbie.</p><p><a href="#comunidade">Conhecer a comunidade</a></p></div>
         <div class="boas so-disc"><div><h3>O ponto de encontro do canal e dos projetos</h3><p>Um servidor no Discord com espaço para jogos e cultura underground. Quem cuida da casa é o Robbie, um bot feito só para ele, no clima das redes sociais antigas.</p></div>
         <div class="conv"><img src="robbie-disco.jpg" alt="Robbie, o bot do servidor"><p>O convite entra aqui em breve.</p></div></div></section>
@@ -266,10 +263,10 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
       </div><p class="lead mais"><b>Também tem:</b> jukebox para tocar música na call, clubes, ranking, recados e depoimentos. O código do Robbie está no <a href="https://github.com/MrPinguimBr/projectclubbot">GitHub</a>.</p></section>
       <section class="box"><h2 class="mural-t">Anúncios</h2><div class="mural" id="mural">
         <a class="cartaz yorgut" href="https://orkut.pw/"><img src="mural-yorgut.webp" alt="Yorgut: seus amigos estão em 2005, só falta você. Entre em orkut.pw"></a>
-        <div class="cartaz larp"><img src="mural-larp.webp" alt="LARP Award: roseta azul e amarela desenhada à mão"></div>
-        <div class="cartaz ciborgue"><img src="mural-ciborgue.webp" alt="Rosto sorridente meio humano, meio robô, com código verde ao fundo"></div>
-        <div class="cartaz ytp"><img src="mural-ytp.webp" alt="YouTube Poop"></div>
-        <div class="cartaz pubert"><img src="mural-pubert.webp" alt="Kid named Pubert: cartaz com um macaco"></div>
+        <button class="cartaz larp" title="Próximo anúncio"><img src="mural-larp.webp" alt="LARP Award: roseta azul e amarela desenhada à mão"></button>
+        <button class="cartaz ciborgue" title="Próximo anúncio"><img src="mural-ciborgue.webp" alt="Rosto sorridente meio humano, meio robô, com código verde ao fundo"></button>
+        <button class="cartaz ytp" title="Próximo anúncio"><img src="mural-ytp.webp" alt="YouTube Poop"></button>
+        <button class="cartaz pubert" title="Próximo anúncio"><img src="mural-pubert.webp" alt="Kid named Pubert: cartaz com um macaco"></button>
       </div></section>
     </aside>
     <div>
@@ -294,6 +291,6 @@ footer{position:relative;border-top:1px solid var(--bd);background:var(--box);te
 footer a{display:inline-block;padding:11px 9px;font-weight:700}
 </style>
 <footer><div class="in"><a href="#inicio">Início</a><a href="#comunidade">Comunidade</a><a href="#videos">Vídeos</a><a href="#jogos">Jogos</a><a href="#projetos">Projetos</a><a href="#construcao">Em construção</a></div></footer>
-<script src="/app.js?v=df87ee06b2"></script>
+<script src="/app.js?v=6c77426337"></script>
 </body>
 </html>
