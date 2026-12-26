@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project Club</title>
+<link rel="icon" href="icone.png">
+<meta name="claude:search" content="Project Club, o site do Mr. Pinguim, em português, no estilo das páginas de canal de sites de vídeo de 2005 a 2010: abas, caixas azuis, um cenário de neve ao fundo que se monta ao rolar, foto e um player com o vídeo do canal. A aba Vídeos lista os vídeos do canal com player, ficha e ordenação, e a aba Jogos tem os discos dos jogos em 3D, girando. A pessoa busca projetos, abre os do GitHub e chega ao YouTube e à Steam. Também é uma página de links ou portfólio.">
+<style>
+:root{color-scheme:light;--ink:#222;--link:#0033cc;--bd:#8fb4d6;--box:#e6effa;--navy:#0b3a6b;--yel:linear-gradient(#fff3b0,#ffd84a 50%,#fbc21a)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:12px}
+body{margin:0;color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif;background:#fff;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul{margin:0;padding:0}
+a{color:var(--link)}a:hover{color:#c00}
+.in{max-width:1040px;margin:auto;padding-inline:14px}
+.box{background:#fff;border:1px solid var(--bd);border-radius:5px;overflow:hidden;margin-bottom:14px}
+.box[hidden]{display:none!important}
+.box>h2{font-size:17px;line-height:1.2;padding:9px 12px;color:var(--navy);background:linear-gradient(#f5f9fe,#cfe0f3);border-bottom:1px solid var(--bd)}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 16px;border:1px solid #a9a9a9;border-radius:4px;background:linear-gradient(#fff,#e2e2e2);color:#222;font:700 14px/1.2 Arial,Helvetica,sans-serif;text-decoration:none;cursor:pointer}
+.b:hover{border-color:#666;color:#000;background:linear-gradient(#fff,#d2d2d2)}
+.b.y{background:var(--yel);border-color:#c98f00;color:#3b2600}
+.b.y:hover{background:linear-gradient(#fff8d2,#ffe27a 50%,#ffce3a)}
+:focus-visible{outline:2px solid #ff7a00;outline-offset:2px}
+.cd{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#222 0 7%,#ffffffd9 7.500% 17%,#8a9aa8 17.500% 18.500%,transparent 19%),repeating-radial-gradient(circle,#ffffff2e 0 1px,transparent 1px 5px),conic-gradient(from 20deg,#f4fbff,#8df3f5,#a9c4ff,#ff9be0,#fff3a8,#f4fbff 25%,#c2ccd6 38%,#f4fbff 50%,#9dffb8,#8fd0ff,#d5abff,#ffc3a9,#f4fbff 75%,#c2ccd6 88%,#f4fbff);box-shadow:0 0 0 1px #fff,0 3px 12px #0008}
+.cd.art{background:radial-gradient(closest-side,#222 0 7%,#fffffff0 7.500% 13%,#8a9aa8 13.500% 14.500%,transparent 15% 95%,#ffffffb3 96%),conic-gradient(from 20deg,#fff0,#8df3f566,#a9c4ff59,#ff9be04d,#fff0 25% 50%,#9dffb84d,#8fd0ff59,#ffc3a94d,#fff0 75%),url(robbie-disco.jpg) center/cover}
+.cd.lbp{background:conic-gradient(from 20deg,#fff0,#ffffff4d,#fff0 25% 50%,#ffffff40,#fff0 75%),url(lbp-disco.webp) center/100% 100%;box-shadow:0 3px 12px #0008}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#fff}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding-block:10px}
+.logo{display:flex;align-items:center;gap:8px;font:700 30px/1 "Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;letter-spacing:-.05em;color:#111;text-decoration:none}
+.lk{display:flex;flex-wrap:wrap}
+.lk a{padding:11px 9px;font-weight:700}
+.lk a+a{border-left:1px solid #ccc;padding-block:0;margin-block:11px}
+.tabs{display:flex;gap:4px;align-items:flex-end}
+.tabs a{padding:11px 16px;border:1px solid #b5b5b5;border-bottom:0;border-radius:7px 7px 0 0;background:linear-gradient(#f7f7f7,#dcdcdc);font-weight:700;text-align:center}
+.tabs [aria-current]{background:linear-gradient(#a9c8ea,#cfe0f3);border-color:var(--bd);color:#111;text-decoration:none;padding-block:13px}
+.find{background:#cfe0f3;border-block:1px solid var(--bd);padding-block:9px}
+.find form{display:flex;gap:7px;max-width:560px;margin:auto}
+.find input{flex:1;height:44px;padding:0 10px;border:1px solid #6f93b8;border-radius:2px;font:16px Arial,Helvetica,sans-serif;background:#fff;color:#111}
+@media(max-width:600px){.tabs{gap:2px}.tabs a{flex:1 1 auto;padding-inline:3px;font-size:13px}.lk a{padding-inline:8px}}
+</style>
+<header>
+  <div class="in top"><a class="logo" href="#inicio">Project Club</a>
+    <nav class="lk" aria-label="Redes"><a href="https://www.youtube.com/@mrpinguim_tv">YouTube</a><a href="https://github.com/MrPinguimBr">GitHub</a><a href="https://steamcommunity.com/id/mrpinguimbr/">Steam</a></nav></div>
+  <nav class="in tabs" aria-label="Seções"><a href="#inicio">Início</a><a href="#videos">Vídeos</a><a href="#jogos">Jogos</a><a href="#projetos">Projetos</a><a href="#construcao">Em obras</a><a href="#discord">Discord</a></nav>
+  <div class="find"><div class="in"><form id="f" role="search"><input id="busca" type="search" placeholder="Buscar projetos e vídeos" aria-label="Buscar projetos e vídeos" autocomplete="off"><button class="b">Buscar</button></form></div></div>
+</header>
+
+<style>
+.canal{padding-block:14px 46vh}
+.faixa{--a:clamp(92px,15vw,190px);display:grid;place-items:center;height:var(--a);margin:clamp(34px,7vw,96px) calc(50% - 50vw) clamp(40px,8vw,110px);background:#0009}
+.faixa img{display:block;height:calc(var(--a)*.84);width:auto;max-width:94vw;object-fit:contain}
+.cena{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#3a9be3}
+.cena div{position:absolute;left:50%;top:0;width:max(100vw,177.78vh);height:100%;translate:-50% 0}
+.cena .farol{left:40.6%;width:4.27%;margin-top:.35%}
+.cena img{position:absolute;left:0;top:0;width:100%;height:auto;will-change:transform}
+.cab{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:12px}
+.cab img{width:92px;height:92px;object-fit:cover;object-position:top;border:1px solid #999;padding:3px;background:#fff}
+.cab div{flex:1 1 240px}
+.cab h1{font-size:clamp(28px,4.500vw,38px);line-height:1.05;letter-spacing:-.02em}
+.cab p{margin-top:6px;color:#444}
+.pl{display:grid;grid-template-columns:minmax(0,1fr) 300px;background:#e9e9e9}
+.play{display:flex;flex-direction:column;background:#000}
+.tela{position:relative;flex:1;aspect-ratio:16/9;overflow:hidden;border:0;padding:0;width:100%;cursor:pointer;color:#fff;text-align:left;font:inherit;background:linear-gradient(170deg,#fff5,#fff0 46%),var(--c)}
+.tela .cd{position:absolute;width:44%;left:5%;top:50%;translate:0 -50%;animation:gira 5s linear infinite paused}
+.on .tela .cd{animation-play-state:running}
+@keyframes gira{to{transform:rotate(360deg)}}
+.tela span{position:absolute;left:54%;right:4%;top:50%;translate:0 -50%;display:block;text-shadow:0 1px 4px #000a}
+.tela b{display:block;font-size:clamp(20px,3.300vw,34px);line-height:1.05}
+.tela em{display:block;font-style:normal;font-weight:700;margin-top:8px;font-size:clamp(13px,1.500vw,16px)}
+.tela::after{content:"";position:absolute;inset:0 auto 0 27%;margin:auto 0;translate:-50% 0;width:86px;height:60px;border-radius:13px;background:linear-gradient(90deg,#fff,#fff) 0 0/0 0,linear-gradient(#444d,#000d);border:1px solid #fff8;transition:opacity .2s}
+.tela i{position:absolute;inset:0 auto 0 27%;margin:auto 0;translate:-46% 0;width:0;height:0;border:15px solid transparent;border-left:25px solid #fff;border-right:0;z-index:1;transition:opacity .2s}
+.on .tela::after,.on .tela i{opacity:0}
+.ctl{display:flex;align-items:center;gap:8px;padding:3px 10px 3px 3px;background:linear-gradient(#f8f8f8,#cfcfcf);border-top:1px solid #888;color:#222}
+.vid{display:none;position:relative;flex:1;aspect-ratio:16/9;overflow:hidden;background:#000}
+.vid img,.vid iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.vid::after{content:"";position:absolute;inset:0;margin:auto;width:86px;height:60px;border-radius:13px;background:linear-gradient(#444d,#000d);border:1px solid #fff8}
+.vid:hover::after{background:linear-gradient(#e33,#a00)}
+.vid i{position:absolute;inset:0;margin:auto;width:0;height:0;border:15px solid transparent;border-left:25px solid #fff;border-right:0;z-index:1}
+.vid.toca::after,.vid.toca i{display:none}
+.video .vid{display:block}.video .tela,.video .ctl{display:none}.ctl.vc{display:none;justify-content:space-between;padding-left:12px}.video .ctl.vc{display:flex}
+.vc a{padding:12px 0;font-size:14px;font-weight:700;text-align:right}
+.ctl button{flex:none;width:44px;height:44px;border:1px solid #aaa;border-radius:3px;background:linear-gradient(#fff,#ddd);cursor:pointer;display:grid;place-items:center}
+.ctl button::before{content:"";border:9px solid transparent;border-left:15px solid #333;border-right:0;margin-left:3px}
+.on .ctl button::before{border:0;margin:0;width:14px;height:16px;border-inline:5px solid #333}
+.ctl input{flex:1;height:44px;margin:0;accent-color:#c00;cursor:pointer}
+.ctl output{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fila{position:relative}
+.fila ol{list-style:none;margin:0;padding:0;position:absolute;inset:0;overflow-y:auto}
+.fila button{display:grid;grid-template-columns:84px 1fr;gap:9px;align-items:center;width:100%;padding:6px 8px;border:0;border-bottom:1px solid #ccc;background:#f6f6f6;color:var(--link);font:700 14px/1.25 Arial,Helvetica,sans-serif;text-align:left;cursor:pointer}
+.fila button:hover{background:#fff}
+.fila [aria-current]{background:#cfe0f3;color:#111}
+.th{position:relative;display:grid;place-items:center;aspect-ratio:4/3;overflow:hidden;border:1px solid #777;outline:2px solid #fff;outline-offset:-3px;background:var(--c)}
+.th .cd{width:66%}
+.th u{position:absolute;right:3px;bottom:3px;padding:0 4px;background:#000c;color:#fff;font:700 13px/1.3 Arial,sans-serif;text-decoration:none}
+@media(max-width:760px){.pl{grid-template-columns:1fr}.fila ol{position:static;max-height:232px}}
+</style>
+<style>
+:is([data-v=jogos],[data-v=videos]) :is(.faixa,.cab,#player,.cols),[data-v=busca] :is(.faixa,.cab,#player,.inf,.assistir,.ordem),:is([data-v=inicio],[data-v=videos]) #jogos,:is([data-v=inicio],[data-v=jogos]) #videos{display:none}
+#videos>h2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px}
+#videos>h2 span{font-size:14px;font-weight:400;color:#444}
+.assistir{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;padding:14px;background:#fff;border-bottom:1px dashed #9db4cc}
+.assistir h3{grid-column:1/-1;font-size:24px;line-height:1.15}
+.assistir .vid{display:block;border:1px solid #666}
+.assistir .vid img{object-fit:contain}
+.fic{align-self:start;border:1px solid #c9c9c9;background:#eee;padding:12px}
+.fic dl div{display:flex;gap:8px;padding:6px 0;border-bottom:1px dashed #b5b5b5}
+.fic dt{color:#555}.fic dd{font-weight:700}
+.fic label{display:block;margin-top:12px;font-weight:700}
+.fic .url{display:flex;gap:6px;margin:5px 0 12px}
+.fic input{flex:1;height:44px;padding:0 8px;border:1px solid #999;background:#fff;color:#111;font:16px Arial,Helvetica,sans-serif}
+.fic .y{width:100%}
+.ordem{display:flex;align-items:center;gap:0 4px;padding:2px 12px;background:#ddd;border-bottom:1px solid #bbb}
+.ordem button{min-height:44px;padding:0 8px;border:0;background:none;color:var(--link);font:700 15px Arial,Helvetica,sans-serif;text-decoration:underline;cursor:pointer}
+.ordem [aria-pressed=true]{color:#111;text-decoration:none}
+.tv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.vi{padding:14px 12px;border-bottom:1px dashed #9db4cc}
+.vi[hidden]{display:none}
+.vi.agora{background:#fffbd6}
+.mini{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:3px;border:1px solid #888;background:#fff;cursor:pointer}
+.mini img{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.mini:hover{border-color:#c00}
+.mini u{position:absolute;right:6px;bottom:6px;padding:0 5px;background:#000c;color:#fff;font:700 13px/1.4 Arial,sans-serif;text-decoration:none}
+.vi h3{margin:9px 0 4px;font-size:16px;line-height:1.25}
+.vi p{font-size:14px;color:#555}
+@media(max-width:760px){.assistir{grid-template-columns:minmax(0,1fr)}.tv{grid-template-columns:repeat(2,minmax(0,1fr))}.vi{padding:12px 8px}.ordem{padding-inline:4px}.ordem button{padding-inline:5px;font-size:14px;white-space:nowrap}}
+[data-v=busca] .cols{grid-template-columns:1fr}
+.canal{min-height:70vh}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.v.jogo[hidden]{display:none}
+.v.jogo:not([hidden]){display:flex;flex-direction:column;gap:12px;padding:14px;border:0}
+.v.jogo+.jogo{border-left:1px dashed #9db4cc}
+.palco{height:380px;display:grid;place-items:center;overflow:hidden;perspective:1000px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;border:1px solid #7f9fbd;border-radius:4px;background:radial-gradient(34% 7% at 50% 91%,#0b3a6b8c,transparent),linear-gradient(#fff,#d6e6f5 76%,#a9c8e2 76%,#dcebf7)}
+.palco.pega{cursor:grabbing}
+.giro{position:relative;width:272px;height:272px;margin-bottom:26px;transform-style:preserve-3d;pointer-events:none;transform:rotateX(var(--rx,34deg)) rotateY(var(--ry,-24deg)) rotateZ(var(--rz,0deg))}
+.giro>*{position:absolute;inset:0;width:auto;border-radius:50%;box-shadow:none;-webkit-mask:radial-gradient(closest-side,transparent 12%,#000 12.500%);mask:radial-gradient(closest-side,transparent 12%,#000 12.500%)}
+.giro .cd{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.giro .frente{transform:translateZ(3px)}
+.giro .costa{transform:rotateY(180deg) translateZ(3px)}
+.giro .cd::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from var(--g,0deg),#fff0,#ffffff80 5%,#fff0 11% 50%,#ffffff80 55%,#fff0 61%)}
+.giro u{background:linear-gradient(90deg,#8fa6b8,#f2f9ff 50%,#8fa6b8)}
+.acoes{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:760px){.grade{grid-template-columns:1fr}.v.jogo+.jogo{border-left:0;border-top:1px dashed #9db4cc}.palco{height:350px}}
+</style>
+<div class="cena" id="cena" aria-hidden="true"><div><img src="cena-ceu.jpg" alt="" data-k="0"><img src="cena-costa.webp" alt="" data-k="0"><img class="farol" src="cena-farol.webp" alt="" data-k="0"><img src="cena-monte.webp" alt="" data-k=".1"><img src="cena-vila.webp" alt="" data-k=".2"><img src="cena-iglu.webp" alt="" data-k=".5"></div></div>
+<main class="canal" id="main" data-v="inicio"><div class="in">
+  <section class="box" id="videos"><h2>Vídeos <span>6 no canal, números de 25/12/2026</span></h2>
+    <div class="assistir"><h3 id="at"></h3>
+      <div class="play"><a class="vid" id="av" target="_blank" rel="noopener"><img id="ac" alt=""><i></i></a></div>
+      <div class="fic"><dl><div><dt>De:</dt><dd><a href="https://www.youtube.com/@mrpinguim_tv">mrpinguim_tv</a></dd></div><div id="ad1"><dt>Adicionado:</dt><dd id="aa"></dd></div><div><dt>Duração:</dt><dd id="adu"></dd></div><div><dt>Visualizações:</dt><dd id="avi"></dd></div></dl>
+        <label for="aurl">Link do vídeo</label><div class="url"><input id="aurl" readonly><button class="b" id="acop">Copiar</button></div>
+        <a class="b y" id="ayt" target="_blank" rel="noopener">Assistir no YouTube</a></div></div>
+    <div class="ordem" role="group" aria-label="Ordenar vídeos"><button data-k="o" aria-pressed="true">Mais recentes</button>|<button data-k="n" aria-pressed="false">Mais vistos</button>|<button data-k="s" aria-pressed="false">Mais longos</button></div>
+    <div class="tv" id="tv">
+        <article class="vi" data-id="z4R7XdmDzrI" data-t="O canal precisa mudar" data-dur="8:27" data-vis="130" data-add="há 5 meses" data-n="130" data-s="507" data-o="0"><button class="mini" aria-label="Ver O canal precisa mudar no player"><img src="v-z4R7XdmDzrI.jpg" alt="" loading="lazy"><u>8:27</u></button><h3><a href="https://www.youtube.com/watch?v=z4R7XdmDzrI" target="_blank" rel="noopener">O canal precisa mudar</a></h3><p>Adicionado: há 5 meses<br>Visualizações: 130</p></article>
+        <article class="vi" data-id="MoLCbIHlpig" data-t="As 6 melhores alternativas ao Discord" data-dur="12:46" data-vis="32 mil" data-add="há 9 meses" data-n="32000" data-s="766" data-o="1"><button class="mini" aria-label="Ver As 6 melhores alternativas ao Discord no player"><img src="v-MoLCbIHlpig.jpg" alt="" loading="lazy"><u>12:46</u></button><h3><a href="https://www.youtube.com/watch?v=MoLCbIHlpig" target="_blank" rel="noopener">As 6 melhores alternativas ao Discord</a></h3><p>Adicionado: há 9 meses<br>Visualizações: 32 mil</p></article>
+        <article class="vi" data-id="z0kL-N1o-Ko" data-t="Eu estou saindo do Discord e você também deveria" data-dur="8:58" data-vis="2,4 mil" data-add="há 9 meses" data-n="2400" data-s="538" data-o="2"><button class="mini" aria-label="Ver Eu estou saindo do Discord e você também deveria no player"><img src="v-z0kL-N1o-Ko.jpg" alt="" loading="lazy"><u>8:58</u></button><h3><a href="https://www.youtube.com/watch?v=z0kL-N1o-Ko" target="_blank" rel="noopener">Eu estou saindo do Discord e você também deveria</a></h3><p>Adicionado: há 9 meses<br>Visualizações: 2,4 mil</p></article>
+        <article class="vi" data-id="y5v2deZSYLI" data-t="Meu Primeiro Vídeo" data-dur="2:49" data-vis="978" data-add="há 1 ano" data-n="978" data-s="169" data-o="3"><button class="mini" aria-label="Ver Meu Primeiro Vídeo no player"><img src="v-y5v2deZSYLI.jpg" alt="" loading="lazy"><u>2:49</u></button><h3><a href="https://www.youtube.com/watch?v=y5v2deZSYLI" target="_blank" rel="noopener">Meu Primeiro Vídeo</a></h3><p>Adicionado: há 1 ano<br>Visualizações: 978</p></article>
+        <article class="vi" data-id="aWbLPDN1Li0" data-t="Você se lembra da Copa Toon?" data-dur="Short" data-vis="2,6 mil" data-add="" data-n="2600" data-s="1" data-o="4"><button class="mini" aria-label="Ver Você se lembra da Copa Toon? no player"><img src="v-aWbLPDN1Li0.jpg" alt="" loading="lazy"><u>Short</u></button><h3><a href="https://www.youtube.com/watch?v=aWbLPDN1Li0" target="_blank" rel="noopener">Você se lembra da Copa Toon?</a></h3><p>Visualizações: 2,6 mil</p></article>
+        <article class="vi" data-id="tmnm04GrnEY" data-t="Todo mundo em pânico voltou!" data-dur="Short" data-vis="1,8 mil" data-add="" data-n="1800" data-s="1" data-o="5"><button class="mini" aria-label="Ver Todo mundo em pânico voltou! no player"><img src="v-tmnm04GrnEY.jpg" alt="" loading="lazy"><u>Short</u></button><h3><a href="https://www.youtube.com/watch?v=tmnm04GrnEY" target="_blank" rel="noopener">Todo mundo em pânico voltou!</a></h3><p>Visualizações: 1,8 mil</p></article>
+    </div></section>
+  <section class="box" id="jogos"><h2>Jogos</h2><div class="grade">
+        <article class="v jogo" data-c="linear-gradient(#ffc93f,#e8650a)" data-art="lbp"><div class="palco" id="p-lbp" tabindex="0" role="group" aria-label="Disco 3D de LittleBigPlanet Collection. Gira com o mouse em cima, com um toque ou ao receber o foco."><div class="giro"><u style="transform:translateZ(-2px)"></u><u style="transform:translateZ(-1px)"></u><u style="transform:translateZ(0px)"></u><u style="transform:translateZ(1px)"></u><u style="transform:translateZ(2px)"></u><div class="cd costa"></div><div class="cd frente lbp"></div></div></div>
+          <div class="txt"><h3><a href="https://github.com/MrPinguimBr/LittleBigPlanetHub">LittleBigPlanet Collection</a></h3><p>Uma central para rodar os recomps de LittleBigPlanet no Windows e no Linux. O primeiro jogo já funciona e está no Recomp Launcher. O 2, o Karting e o Hub estão em desenvolvimento.</p><small>Tags: recomp, PS3, Windows, Linux</small></div></article>
+        <article class="v jogo" data-c="linear-gradient(#e85a5a,#8f0f1a)"><div class="palco" id="p-gdx" tabindex="0" role="group" aria-label="Disco 3D de Arcade GDX. Gira com o mouse em cima, com um toque ou ao receber o foco."><div class="giro"><u style="transform:translateZ(-2px)"></u><u style="transform:translateZ(-1px)"></u><u style="transform:translateZ(0px)"></u><u style="transform:translateZ(1px)"></u><u style="transform:translateZ(2px)"></u><div class="cd costa"></div><div class="cd frente "></div></div></div>
+          <div class="txt"><h3><a href="https://github.com/MrPinguimBr/arcade-gdx">Arcade GDX</a></h3><p>Loader e launcher para jogar a sua própria cópia de Mario Kart Arcade GP DX no Linux e no Windows, com cartões virtuais offline.</p><small><b>Pausado na versão 1.0.23.</b> Tags: arcade, Linux, Windows</small></div></article>
+  </div></section>
+  <div class="faixa"><img src="logo.webp" width="1140" height="280" alt="Mr Pinguim TV"></div>
+  <div class="box cab"><img src="perfil.png" alt="Foto de perfil: pinguim azul de smoking e gravata-borboleta"><div><h1>Mr. Pinguim</h1><p>Recompilações de jogos, apps para Linux, RPG de mesa e bot de Discord.</p></div><a class="b y" href="https://www.youtube.com/@mrpinguim_tv">Inscrever-se no YouTube</a></div>
+  <section class="box pl video" id="player" aria-label="Player">
+    <div class="play"><a class="vid" id="vid" href="https://www.youtube.com/watch?v=y5v2deZSYLI" target="_blank" rel="noopener" aria-label="Assistir Meu Primeiro Vídeo no YouTube"><img src="video-capa.jpg" alt="Capa do vídeo: troféu dourado com o número 1 e o texto Meu Primeiro Vídeo"><i></i></a><div class="ctl vc"><b>Meu Primeiro Vídeo</b><a href="https://www.youtube.com/watch?v=y5v2deZSYLI" target="_blank" rel="noopener">Assistir no YouTube</a></div><button class="tela" id="tela" aria-label="Tocar ou pausar a apresentação"><div class="cd"></div><span><b id="t1">LittleBigPlanet Collection</b><em id="t2">No ar</em></span><i></i></button>
+      <div class="ctl"><button id="pp" aria-label="Tocar ou pausar"></button><input id="seek" type="range" min="0" max="45" step="0.1" value="0" aria-label="Posição"><output id="tempo">0:00 / 0:45</output></div></div>
+    <div class="fila"><ol id="fila"></ol></div>
+  </section>
+
+<style>
+.cols{display:grid;grid-template-columns:300px minmax(0,1fr);gap:14px;align-items:start}
+.inf dl{padding:4px 12px}
+.inf dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #b9c9da}
+.inf dl div:last-child{border:0}
+.inf dt{color:#555}.inf dd{font-weight:700;text-align:right;overflow-wrap:anywhere}
+.inf .t{padding:12px;background:var(--box);border-bottom:1px solid var(--bd)}
+.v{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:14px 12px;border-bottom:1px dashed #9db4cc}
+.v:last-of-type{border:0}
+.v[hidden]{display:none}
+.v .th{cursor:pointer;padding:0;align-self:start}
+.v h3{font-size:18px;line-height:1.2}
+.v h3 a{color:var(--link)}
+.v p{margin:5px 0 8px}
+.v small{font-size:14px;color:#555}
+.v small b{color:#a34700}
+.nada{padding:14px 12px}
+.links{display:grid;gap:10px;padding:12px}
+.links a{display:block}
+.links img{display:block;width:100%;max-width:317px;height:auto;margin:auto}
+.links a:hover img{outline:2px solid #ff7a00}
+.club .t{padding:14px 12px;background:#fffbe6}
+.club p+p{margin-top:8px;font-weight:700}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.inf{order:2}}
+@media(max-width:460px){.v{grid-template-columns:104px 1fr;gap:11px}}
+</style>
+  <div class="cols">
+    <aside class="inf">
+      <div class="box"><h2>Perfil</h2><p class="t">Faço recompilações de jogos, apps para Linux, um RPG de mesa e um bot de Discord. Também tenho um canal no YouTube e o servidor Project Club™.</p>
+        <dl><div><dt>Nome</dt><dd>Mr. Pinguim</dd></div><div><dt>YouTube</dt><dd><a href="https://www.youtube.com/@mrpinguim_tv">@mrpinguim_tv</a></dd></div><div><dt>GitHub</dt><dd><a href="https://github.com/MrPinguimBr">MrPinguimBr</a></dd></div><div><dt>Steam</dt><dd><a href="https://steamcommunity.com/id/mrpinguimbr/">mrpinguimbr</a></dd></div><div><dt>Projetos</dt><dd>9</dd></div></dl></div>
+      <section class="box"><h2>Links</h2><div class="links"><a href="https://especulamente.com.br"><img src="especulamente-1.png" width="633" height="110" alt="especulamente: banner azul com personagem segurando uma flor azul"></a><a href="https://especulamente.com.br"><img src="especulamente-2.png" width="633" height="110" alt="especulamente.com.br: banner preto e branco com desenhos nas letras"></a><a href="https://orkut.pw/"><img src="yorgut.png" width="633" height="110" alt="Yorgut beta: amigos, recados e comunidades"></a></div></section>
+      <section class="box club" id="discord"><h2>Project Club™</h2><div class="t"><p>O servidor no Discord do canal e dos projetos, com espaço para jogos e cultura underground. É a casa do Robbie.</p><p>O convite entra aqui em breve.</p></div></section>
+    </aside>
+    <div>
+      <section class="box" id="projetos"><h2>Projetos no ar</h2>
+        <article class="v" data-c="linear-gradient(#5fc4f5,#0a5fa8)" data-art="art"><div><h3><a href="https://github.com/MrPinguimBr/projectclubbot">Robbie</a></h3><p>O bot do Project Club™. Traz de volta o clima das redes sociais antigas: perfis com temas, clubes, loja, níveis, missões e minigames.</p><small>Tags: Discord, bot, JavaScript</small></div></article>
+      </section>
+      <section class="box" id="construcao"><h2>Em construção</h2>
+        <article class="v" data-c="linear-gradient(#555b6e,#14161f)"><div><h3>BLACKOUT</h3><p>Sistema de RPG de fantasia urbana, com um compêndio de espécies, classes e ficha de personagem.</p><small>Tags: RPG de mesa, compêndio</small></div></article>
+        <article class="v" data-c="linear-gradient(#3fc1b0,#0b6158)"><div><h3>Game Central</h3><p>Launcher em estilo TV que junta jogos da Steam, emuladores e recomps em uma prateleira só. Roda no Linux e no Android.</p><small>Tags: launcher, emuladores, Android</small></div></article>
+        <article class="v" data-c="linear-gradient(#8fdcfb,#2378b8)"><div><h3>Club Penguin Festival</h3><p>Jogo de tabuleiro para grupos em que a ilha é o mapa. Vence o pinguim mais popular no fim do ano.</p><small>Tags: tabuleiro, multiplayer</small></div></article>
+        <article class="v" data-c="linear-gradient(#a4dd4c,#3f8a12)"><div><h3>Recomendador Steam</h3><p>Aplicativo local que sugere jogos pelo seu perfil, pelos jogos que você escolhe ou por um pedido escrito.</p><small>Tags: Steam, app local, Linux</small></div></article>
+        <article class="v" data-c="linear-gradient(#ff8fc0,#b01f62)"><div><h3>Traduz Mangá</h3><p>Traduz páginas de mangá e gera legendas traduzidas para vídeos, com a IA rodando no próprio computador.</p><small>Tags: mangá, tradução, IA local</small></div></article>
+        <article class="v" data-c="linear-gradient(#ffe27a,#c98f00)"><div><h3>CP Parallels</h3><p>Um servidor de Club Penguin feito por fãs que reúne em um só lugar festas de versões diferentes.</p><small>Tags: Club Penguin, festas</small></div></article>
+      </section>
+      <p class="box nada" id="nada" hidden>Nada encontrado com essa busca.</p>
+    </div>
+  </div>
+</div></main>
+<style>
+footer{position:relative;border-top:1px solid var(--bd);background:var(--box);text-align:center;padding:12px 0 22px}
+footer a{display:inline-block;padding:11px 9px;font-weight:700}
+</style>
+<footer><div class="in"><a href="#inicio">Início</a><a href="#videos">Vídeos</a><a href="#jogos">Jogos</a><a href="#projetos">Projetos</a><a href="#construcao">Em construção</a><a href="#discord">Discord</a><p>Site pessoal, sem vínculo com o YouTube ou o KamTape.</p></div></footer>
+<script>
+{
+  const $=i=>document.getElementById(i),P=$('player'),S=5,vs=[...document.querySelectorAll('.v')],T=vs.length*S;
+  const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+  let t=0,on=false,cur=-1;
+  const thumb=(tag,c,i)=>{const art=' '+(vs[i].dataset.art||'');const e=document.createElement(tag);e.className='th';e.style.setProperty('--c',c);e.innerHTML='<div class="cd'+art+'"></div><u>'+f(i*S)+'</u>';return e};
+  const draw=()=>{
+    const i=Math.min(vs.length-1,Math.floor(t/S));
+    if(i!==cur){cur=i;const v=vs[i];$('t1').textContent=v.querySelector('h3').textContent;$('t2').textContent=v.closest('#construcao')?'Em construção':v.querySelector('small b')?'Pausado':'No ar';$('tela').style.setProperty('--c',v.dataset.c);$('tela').querySelector('.cd').className='cd '+(v.dataset.art||'');
+      [...$('fila').querySelectorAll('.s')].forEach((b,n)=>{if(n===i){b.setAttribute('aria-current','true');const l=$('fila'),r=b.parentNode;if(r.offsetTop<l.scrollTop||r.offsetTop+r.offsetHeight>l.scrollTop+l.clientHeight)l.scrollTop=r.offsetTop}else b.removeAttribute('aria-current')})}
+    $('seek').value=t;$('tempo').textContent=f(t)+' / '+f(T);P.classList.toggle('on',on)};
+  const toggle=()=>{if(!on&&t>=T)t=0;on=!on;draw()};
+  const video=()=>{on=false;draw();cur=-1;$('fila').querySelector('[aria-current]')?.removeAttribute('aria-current');P.classList.add('video');bv.setAttribute('aria-current','true')};
+  const go=i=>{P.classList.remove('video');$('vid').querySelector('iframe')?.remove();$('vid').classList.remove('toca');bv.removeAttribute('aria-current');t=i*S;on=true;draw()};
+  const bv=document.createElement('button'),lv=document.createElement('li');
+  bv.innerHTML='<span class="th"><img src="video-capa.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></span>Meu Primeiro Vídeo';bv.onclick=video;lv.append(bv);$('fila').append(lv);
+  // Em hospedagem própria o vídeo toca aqui; dentro do Claude o embed é bloqueado e o link abre o YouTube
+  const tocar=(e,id,nome)=>{const a=e.currentTarget;if(window.top!==window||!location.protocol.startsWith('http')||a.classList.contains('toca'))return;e.preventDefault();const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1';f.allow='autoplay; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=nome;a.classList.add('toca');a.append(f)};
+  $('vid').onclick=e=>tocar(e,'y5v2deZSYLI','Meu Primeiro Vídeo');
+  // Cenário: no topo só céu e montanhas; ao rolar, vila e iglus sobem até montar a cena inteira
+  const cam=[...document.querySelectorAll('.cena img')],semMov=matchMedia('(prefers-reduced-motion:reduce)');let marcado=false;
+  const cena=()=>{marcado=false;const M=document.documentElement.scrollHeight-innerHeight,p=semMov.matches||M<40?1:Math.min(1,Math.max(0,scrollY/M));
+    const topo=Math.max(0,document.querySelector('header').offsetHeight-scrollY);cam.forEach(i=>i.style.transform='translate3d(0,'+(topo+(1-p)*i.dataset.k*innerHeight).toFixed(1)+'px,0)')};
+  const pede=()=>{if(!marcado){marcado=true;requestAnimationFrame(cena)}};
+  addEventListener('scroll',pede,{passive:true});addEventListener('resize',pede);new ResizeObserver(pede).observe(document.body);cena();
+  // Aba Vídeos
+  const vi=[...document.querySelectorAll('.vi')];let atual;
+  const escolhe=x=>{const d=x.dataset,u='https://www.youtube.com/watch?v='+d.id;atual=d;vi.forEach(y=>y.classList.toggle('agora',y===x));
+    $('av').querySelector('iframe')?.remove();$('av').classList.remove('toca');$('av').href=$('ayt').href=$('aurl').value=u;$('av').setAttribute('aria-label','Assistir '+d.t+' no YouTube');
+    $('ac').src='v-'+d.id+'.jpg';$('at').textContent=d.t;$('aa').textContent=d.add;$('ad1').hidden=!d.add;$('ad1').style.display=d.add?'':'none';$('adu').textContent=d.dur;$('avi').textContent=d.vis};
+  vi.forEach(x=>x.querySelector('.mini').onclick=()=>{escolhe(x);if($('main').dataset.v==='busca'){$('busca').value='';busca();location.hash==='#videos'?rota():location.hash='videos'}$('videos').scrollIntoView()});
+  $('av').onclick=e=>tocar(e,atual.id,atual.t);
+  $('aurl').onfocus=e=>e.target.select();
+  $('acop').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('aurl').value);b.textContent='Copiado'}catch{$('aurl').select();b.textContent='Selecionado'}setTimeout(()=>b.textContent='Copiar',1500)};
+  document.querySelectorAll('.ordem button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;document.querySelectorAll('.ordem button').forEach(c=>c.setAttribute('aria-pressed',c===b));$('tv').append(...[...vi].sort((x,y)=>k==='o'?x.dataset.o-y.dataset.o:y.dataset[k]-x.dataset[k]))});
+  escolhe(vi[0]);
+  vs.forEach((v,i)=>{
+    const h=v.querySelector('h3').textContent,a=thumb('button',v.dataset.c,i);a.setAttribute('aria-label','Ver '+h+' no player');a.onclick=()=>{go(i);P.scrollIntoView({block:'center'})};if(!v.closest('#jogos'))v.prepend(a);
+    const li=document.createElement('li'),b=document.createElement('button');b.className='s';b.append(thumb('span',v.dataset.c,i),h);b.onclick=()=>go(i);li.append(b);$('fila').append(li)});
+  $('seek').max=T;$('seek').oninput=e=>{t=+e.target.value;draw()};
+  $('tela').onclick=$('pp').onclick=toggle;
+  let last=performance.now();setInterval(()=>{const n=performance.now();if(on){t=Math.min(T,t+(n-last)/1000);if(t>=T)on=false;draw()}last=n},100);
+  const n=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const rota=()=>{const h=location.hash.slice(1),v=h==='jogos'||h==='videos'?h:'inicio';$('main').dataset.v=v;
+    document.querySelectorAll('.tabs a').forEach(a=>{const y=a.hash==='#'+v;y?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+    if(v!=='inicio'&&on)toggle();medir()};
+  const ir=()=>{const h=location.hash.slice(1);rota();if(['projetos','construcao','discord'].includes(h))$(h).scrollIntoView();else scrollTo(0,0)};
+  addEventListener('hashchange',ir);
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){$('busca').value='';busca();setTimeout(ir)}});
+  const busca=()=>{const q=n($('busca').value.trim());if(q){$('main').dataset.v='busca';medir()}else rota();let k=0;[...vs,...vi].forEach(v=>{const y=n(v.textContent).includes(q);v.hidden=!y;k+=y});for(const s of['videos','jogos','projetos','construcao'])$(s).hidden=!$(s).querySelector(':is(.v,.vi):not([hidden])');$('nada').hidden=k>0};
+  $('busca').oninput=busca;$('f').onsubmit=e=>{e.preventDefault();busca();['videos','jogos','projetos','construcao','nada'].map($).find(e=>!e.hidden).scrollIntoView()};
+  // Discos 3D: parados com a estampa em pé; com o mouse em cima rodam em torno do próprio centro, dá para arrastar e inclinar
+  const discos=[...document.querySelectorAll('.palco')].map((p,i)=>{
+    const c=p.querySelector('.giro'),o={rx:34,ry:-24,rz:0,v:0,on:false};
+    let d=null;
+    o.passo=dt=>{if(!d){const k=Math.min(1,dt*2.5);o.rx+=(34-o.rx)*k;o.ry+=(-24-o.ry)*k}
+      if(o.on)o.v+=(40-o.v)*Math.min(1,dt*3);else o.v+=(-14*o.rz-7.5*o.v)*dt; // mola: volta a estampa para o topo
+      o.rz+=o.v*dt;if(o.rz>180)o.rz-=360;if(o.rz<-180)o.rz+=360;
+      c.style.setProperty('--rx',o.rx.toFixed(2)+'deg');c.style.setProperty('--ry',o.ry.toFixed(2)+'deg');c.style.setProperty('--rz',o.rz.toFixed(2)+'deg');c.style.setProperty('--g',(25+o.ry-o.rz).toFixed(1)+'deg')};
+    // Mouse em cima do disco (não do fundo) faz girar; no toque, um toque liga e desliga
+    const sobre=e=>{const b=p.getBoundingClientRect();return Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2+13)<138};
+    let ini=null;
+    p.onpointerleave=e=>{if(e.pointerType!=='touch'&&!d)o.on=false};
+    p.onfocus=()=>{if(p.matches(':focus-visible'))o.on=true};p.onblur=()=>o.on=false;
+    p.onpointerdown=e=>{if(e.button)return;ini={x:e.clientX,y:e.clientY};d={x:e.clientX,y:e.clientY};p.setPointerCapture(e.pointerId);p.classList.add('pega')};
+    p.onpointermove=e=>{if(e.pointerType!=='touch')o.on=!!d||sobre(e);if(!d)return;o.ry=Math.max(-215,Math.min(215,o.ry+(e.clientX-d.x)*.7));o.rx=Math.max(-75,Math.min(75,o.rx-(e.clientY-d.y)*.6));d={x:e.clientX,y:e.clientY}};
+    p.onpointerup=p.onpointercancel=e=>{if(e.pointerType==='touch'){if(e.type==='pointerup'&&Math.hypot(e.clientX-ini.x,e.clientY-ini.y)<8)o.on=!o.on&&sobre(e)}else o.on=sobre(e);d=null;p.classList.remove('pega')};
+    p.onkeydown=e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(!k)return;e.preventDefault();o.v+=k*120};
+    return o});
+  let ant=0,anda=false;
+  const quadro=n=>{if(['inicio','videos'].includes($('main').dataset.v)){anda=false;return}const dt=Math.min(.05,(n-ant)/1000);ant=n;discos.forEach(o=>o.passo(dt));requestAnimationFrame(quadro)};
+  const medir=()=>{if(!anda&&!['inicio','videos'].includes($('main').dataset.v)){anda=true;ant=performance.now();requestAnimationFrame(quadro)}};
+  video();ir();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+DISPLAY_NAME=Project Club
+DESCRIPTION=Site do Mr. Pinguim
+MAIN=index.html
+MEMORY=512
+VERSION=LATEST
+SUBDOMAIN=mrpinguim
