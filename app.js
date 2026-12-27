@@ -7,7 +7,7 @@ if(!['/','/index.html'].includes(location.pathname))location.replace('/'+locatio
   const thumb=(tag,c,i)=>{const art=' '+(vs[i].dataset.art||'');const e=document.createElement(tag);e.className='th';e.style.setProperty('--c',c);e.innerHTML='<div class="cd'+art+'"></div><u>'+f(i*S)+'</u>';return e};
   const draw=()=>{
     const i=Math.min(vs.length-1,Math.floor(t/S));
-    if(i!==cur){cur=i;const v=vs[i];$('t1').textContent=v.querySelector('h3').textContent;$('t2').textContent=v.closest('#construcao')?'Em construção':v.querySelector('small b')?'Pausado':'No ar';$('tela').style.setProperty('--c',v.dataset.c);$('tela').querySelector('.cd').className='cd '+(v.dataset.art||'');
+    if(i!==cur){cur=i;const v=vs[i];$('t1').textContent=v.querySelector('h3').textContent;$('t2').textContent=v.closest('#jogos')?'Jogos':'Projetos';$('tela').style.setProperty('--c',v.dataset.c);$('tela').querySelector('.cd').className='cd '+(v.dataset.art||'');
       [...$('fila').querySelectorAll('.s')].forEach((b,n)=>{if(n===i){b.setAttribute('aria-current','true');const l=$('fila'),r=b.parentNode;if(r.offsetTop<l.scrollTop||r.offsetTop+r.offsetHeight>l.scrollTop+l.clientHeight)l.scrollTop=r.offsetTop}else b.removeAttribute('aria-current')})}
     $('seek').value=t;$('tempo').textContent=f(t)+' / '+f(T);P.classList.toggle('on',on)};
   const toggle=()=>{if(!on&&t>=T)t=0;on=!on;draw()};
@@ -55,8 +55,8 @@ if(!['/','/index.html'].includes(location.pathname))location.replace('/'+locatio
   const trocaBanner=()=>{nb=nb%4+1;$('bani').src='pc-'+nb+'.jpg';new Image().src='pc-'+(nb%4+1)+'.jpg';try{localStorage.setItem('banner',nb)}catch{}};
   $('ban').onclick=trocaBanner;
   $('temab').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('temab').children)x.setAttribute('aria-pressed',x===b);$('temai').src='tema-'+b.dataset.t+'.webp';$('temai').alt='Perfil de exemplo no tema '+b.textContent};
-  const TELAS={videos:'Vídeos',jogos:'Jogos',projetos:'Projetos',construcao:'Em obras',comunidade:'Comunidade'};
-  if(location.hash==='#'+'discord')history.replaceState(null,'','#comunidade'); // link antigo
+  const TELAS={videos:'Vídeos',jogos:'Jogos',projetos:'Projetos',comunidade:'Comunidade'};
+  {const x={'#discord':'#comunidade','#construcao':'#projetos'}[location.hash];if(x)history.replaceState(null,'',x)} // links antigos
   const rota=()=>{const h=location.hash.slice(1),v=Object.hasOwn(TELAS,h)?h:'inicio';$('main').dataset.v=v;document.title=(TELAS[v]?TELAS[v]+' - ':'')+'Project Club';
     document.querySelectorAll('.tabs a').forEach(a=>{const y=a.hash==='#'+v;y?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
     if(v!=='inicio'&&on)toggle();medir()};
@@ -65,8 +65,8 @@ if(!['/','/index.html'].includes(location.pathname))location.replace('/'+locatio
   // Link direto (/#comunidade): o navegador rola até a seção ao carregar; volta para o topo
   if(location.hash)addEventListener('load',()=>{scrollTo(0,0);requestAnimationFrame(()=>setTimeout(()=>scrollTo(0,0)))});
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){$('busca').value='';busca();setTimeout(ir)}});
-  const busca=()=>{const q=n($('busca').value.trim());if(q){$('main').dataset.v='busca';medir()}else rota();let k=0;[...vs,...vi].forEach(v=>{const y=n(v.textContent).includes(q);v.hidden=!y;k+=y});for(const s of['videos','jogos','projetos','construcao'])$(s).hidden=!$(s).querySelector(':is(.v,.vi):not([hidden])');$('nada').hidden=k>0};
-  $('busca').oninput=busca;$('f').onsubmit=e=>{e.preventDefault();busca();['videos','jogos','projetos','construcao','nada'].map($).find(e=>!e.hidden).scrollIntoView()};
+  const busca=()=>{const q=n($('busca').value.trim());if(q){$('main').dataset.v='busca';medir()}else rota();let k=0;[...vs,...vi].forEach(v=>{const y=n(v.textContent).includes(q);v.hidden=!y;k+=y});for(const s of['videos','jogos','projetos'])$(s).hidden=!$(s).querySelector(':is(.v,.vi):not([hidden])');$('nada').hidden=k>0};
+  $('busca').oninput=busca;$('f').onsubmit=e=>{e.preventDefault();busca();['videos','jogos','projetos','nada'].map($).find(e=>!e.hidden).scrollIntoView()};
   // Discos 3D: parados com a estampa em pé; com o mouse em cima rodam em torno do próprio centro, dá para arrastar e inclinar
   const discos=[...document.querySelectorAll('.palco')].map((p,i)=>{
     const c=p.querySelector('.giro'),o={rx:34,ry:-24,rz:0,v:0,on:false};
