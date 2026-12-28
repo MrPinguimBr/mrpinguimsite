@@ -151,8 +151,8 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
 .frente{position:absolute;inset:auto 0 0;height:172px;z-index:3;pointer-events:none}
 .frente::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,#74bdee 50%,#5fade5 50%);clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%)}
 .frente::after{content:"";position:absolute;inset:auto 0 0;height:92px;border-radius:0 0 6px 6px;background:linear-gradient(#a4d8fa,#7cc0ee);clip-path:polygon(50% 0,100% 100%,0 100%)}
-.selo{position:absolute;left:50%;bottom:28px;z-index:5;width:80px;height:80px;margin-left:-40px;filter:drop-shadow(0 2px 3px #0007);transition:opacity .15s,transform .25s;pointer-events:none}
-.env:hover~.selo{transform:scale(1.08)}
+.selo{position:absolute;left:50%;bottom:22px;z-index:5;width:150px;height:118px;margin-left:-97px;filter:drop-shadow(0 1px 2px #0006);transition:opacity .15s,transform .25s;pointer-events:none}
+.env:hover~.selo{transform:scale(1.05)}
 .papel{position:absolute;left:16px;right:16px;bottom:10px;z-index:2;height:150px;overflow:hidden;padding:14px 12px 0;border-radius:3px;background:#fffdf4;box-shadow:0 0 0 1px #e2cf86;text-align:center;visibility:hidden;pointer-events:none;transition:height .4s ease,visibility 0s .4s}
 .papel b{display:block;font-size:17px;color:var(--navy)}
 .papel p{margin:4px 0 10px;font-size:14px;line-height:1.4}
@@ -270,7 +270,7 @@ button.cartaz{width:100%;height:100%;padding:0;border:0;cursor:pointer}
         <div class="boas so-disc"><div><h3>O ponto de encontro do canal e dos projetos</h3><p>Um servidor no Discord com espaço para jogos e cultura underground. Quem cuida da casa é o Robbie, um bot feito só para ele, no clima das redes sociais antigas.</p></div>
         <div class="carta" id="carta">
           <button class="env" id="abre" aria-label="Abrir a carta de convite" aria-expanded="false" aria-controls="papel"></button>
-          <div class="aba"></div><div class="papel" id="papel"><b>Você foi convidado!</b><p>O Robbie guardou um lugar para você no Project Club™.</p><!--convite--><p><b>O link chega em breve.</b></p><!--/convite--></div><div class="frente"></div><img class="selo" src="selo-clube.webp" width="240" height="240" alt=""></div></div></section>
+          <div class="aba"></div><div class="papel" id="papel"><b>Você foi convidado!</b><p>O Robbie guardou um lugar para você no Project Club™.</p><!--convite--><p><b>O link chega em breve.</b></p><!--/convite--></div><div class="frente"></div><img class="selo" src="selo-postal.webp" width="450" height="354" alt=""></div></div></section>
       <section class="box so-disc" id="temas"><h2>Um perfil com a sua cara</h2><p class="lead">Cada pessoa tem um perfil com amigos, recados, conquistas e nível. São dez temas; escolha um para ver.</p>
         <div class="tema"><img id="temai" src="tema-rede2005.webp" width="1200" height="675" alt="Perfil de exemplo no tema Rede 2005"><div class="temas" id="temab" role="group" aria-label="Temas de perfil"><button data-t="rede2005" aria-pressed="true">Rede 2005</button><button data-t="janela" aria-pressed="false">Janela 2002</button><button data-t="mensageiro" aria-pressed="false">Mensageiro</button><button data-t="comunidade" aria-pressed="false">Vizinhança</button><button data-t="zine" aria-pressed="false">Zine de porão</button><button data-t="terminal" aria-pressed="false">Terminal</button><button data-t="madrugada" aria-pressed="false">Madrugada online</button><button data-t="fliperama" aria-pressed="false">Fliperama</button><button data-t="diario" aria-pressed="false">Diário secreto</button><button data-t="teatro" aria-pressed="false">Teatro de Papel</button></div></div></section>
       <section class="box so-disc"><h2>O que tem para fazer</h2><div class="faz">
