@@ -51,6 +51,7 @@ if(!['/','/index.html'].includes(location.pathname))location.replace('/'+locatio
   mural.onclick=e=>{const a=e.target.closest('.cartaz');if(!a)return;const teclado=a.matches(':focus-visible');proxCartaz();if(teclado)cartazes[na].focus()};
   setInterval(()=>{if(!document.hidden&&!mural.matches(':hover,:focus-within'))proxCartaz()},20000);
   $('temab').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('temab').children)x.setAttribute('aria-pressed',x===b);$('temai').src='tema-'+b.dataset.t+'.webp';$('temai').alt='Perfil de exemplo no tema '+b.textContent};
+  $('abre').onclick=()=>{const y=$('carta').classList.toggle('aberta');$('abre').setAttribute('aria-expanded',y);$('abre').setAttribute('aria-label',y?'Fechar a carta de convite':'Abrir a carta de convite')};
   const TELAS={videos:'Vídeos',jogos:'Jogos',projetos:'Projetos',comunidade:'Comunidade'};
   {const x={'#discord':'#comunidade','#construcao':'#projetos'}[location.hash];if(x)history.replaceState(null,'',x)} // links antigos
   const rota=()=>{const h=location.hash.slice(1),v=Object.hasOwn(TELAS,h)?h:'inicio';$('main').dataset.v=v;document.title=(TELAS[v]?TELAS[v]+' - ':'')+'Project Club';

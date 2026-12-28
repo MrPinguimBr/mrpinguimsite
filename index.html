@@ -143,9 +143,26 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
 .boas{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:center;padding:20px;background:#fffbe6}
 .boas h3{font-size:27px;line-height:1.12;margin-bottom:9px;letter-spacing:-.02em;text-wrap:balance}
 .boas p{font-size:17px;max-width:60ch}
-.conv{display:grid;justify-items:center;gap:10px;padding:14px;border:1px solid #e2cf86;border-radius:5px;background:#fff;text-align:center}
-.conv img{width:92px;height:92px;border-radius:50%;object-fit:cover}
-.conv p{margin:0;font-size:16px;font-weight:700}
+.carta{position:relative;width:270px;height:300px;justify-self:center;perspective:900px}
+.chamada{position:absolute;inset:88px 0 auto;font-size:16px;font-weight:700;text-align:center;transition:opacity .2s}
+.env{position:absolute;inset:auto 0 0;height:172px;padding:0;border:0;border-radius:6px;background:#2f74b5;box-shadow:0 5px 12px #0b3a6b40;cursor:pointer}
+.env:focus-visible{outline:3px solid #ffb400;outline-offset:3px}
+.aba{position:absolute;inset:128px 0 auto;height:104px;z-index:4;transform-origin:top;transition:transform .45s ease,z-index 0s .22s;filter:drop-shadow(0 2px 2px #0b3a6b59);pointer-events:none}
+.aba::before{content:"";position:absolute;inset:0;border-radius:6px 6px 0 0;background:linear-gradient(#8fcdf6,#5aa9e2);clip-path:polygon(0 0,100% 0,50% 100%)}
+.frente{position:absolute;inset:128px 0 0;z-index:3;pointer-events:none}
+.frente::before{content:"";position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,#74bdee 50%,#5fade5 50%);clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%)}
+.frente::after{content:"";position:absolute;inset:auto 0 0;height:92px;border-radius:0 0 6px 6px;background:linear-gradient(#a4d8fa,#7cc0ee);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.selo{position:absolute;left:50%;top:200px;z-index:5;width:60px;height:60px;margin-left:-30px;border:4px solid #d8322a;border-radius:50%;box-shadow:0 2px 4px #0006;transition:opacity .15s,transform .25s;pointer-events:none}
+.env:hover~.selo{transform:scale(1.08)}
+.papel{position:absolute;left:16px;right:16px;bottom:10px;z-index:2;height:150px;overflow:hidden;padding:14px 12px 0;border-radius:3px;background:#fffdf4;box-shadow:0 0 0 1px #e2cf86;text-align:center;visibility:hidden;pointer-events:none;transition:height .4s ease,visibility 0s .4s}
+.papel b{display:block;font-size:17px;color:var(--navy)}
+.papel p{margin:4px 0 10px;font-size:14px;line-height:1.4}
+.papel a{pointer-events:auto}
+.aberta .chamada,.aberta .selo{opacity:0}
+.aberta .aba{transform:rotateX(180deg);z-index:1}
+.aberta .papel{height:286px;visibility:visible;transition:height .5s ease .3s,visibility 0s .3s}
+.carta:not(.aberta) .aba{transition:transform .4s ease .3s,z-index 0s .5s}
+.carta:not(.aberta) .selo{transition:opacity .15s .65s,transform .25s}
 .lead{padding:14px 20px;font-size:16px}.mais{border-top:1px dashed #9db4cc}
 .tema{display:grid;grid-template-columns:minmax(0,1fr) 200px;border-top:1px solid var(--bd)}
 .tema img{display:block;width:100%;height:auto;background:#cfe0f3}
@@ -159,7 +176,7 @@ main:not([data-v=inicio]) .cols{grid-template-columns:minmax(0,1fr)}
 .faz img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top;padding:3px;border:1px solid #888;background:#fff}
 .faz figcaption{padding-top:9px;font-size:15px}.faz b{display:block;font-size:18px}
 .faz+.mais b{display:inline;font-size:inherit}
-@media(max-width:760px){.boas{grid-template-columns:1fr;padding:16px;gap:16px}.boas h3{font-size:23px}.conv{grid-template-columns:64px 1fr;justify-items:start;align-items:center;text-align:left;padding:10px}.conv img{width:64px;height:64px}.lead{padding:13px 16px}.tema{grid-template-columns:1fr}.temas{grid-template-columns:1fr 1fr;border-left:0;border-top:1px solid #bbb}.temas button:nth-child(odd){border-right:1px solid #ccc}.faz{padding:16px}}
+@media(max-width:760px){.boas{grid-template-columns:1fr;padding:16px;gap:16px}.boas h3{font-size:23px}.lead{padding:13px 16px}.tema{grid-template-columns:1fr}.temas{grid-template-columns:1fr 1fr;border-left:0;border-top:1px solid #bbb}.temas button:nth-child(odd){border-right:1px solid #ccc}.faz{padding:16px}}
 @media(max-width:520px){.faz{grid-template-columns:1fr}}
 .canal{min-height:70vh}
 .grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -251,7 +268,9 @@ button.cartaz{width:100%;height:100%;padding:0;border:0;cursor:pointer}
       <section class="box"><h2>Links</h2><div class="links"><a href="https://orkut.pw/"><img src="yorgut.png" width="633" height="110" alt="Yorgut beta: amigos, recados e comunidades"></a><a href="https://archive.org/"><img src="internet-archive.png" width="633" height="110" alt="Internet Archive: a biblioteca da internet antiga"></a></div></section>
       <section class="box club" id="comunidade"><h2>Project Club™</h2><div class="t so-ini"><p>O servidor no Discord do canal e dos projetos, com espaço para jogos e cultura underground. É a casa do Robbie.</p><p><a href="#comunidade">Conhecer a comunidade</a></p></div>
         <div class="boas so-disc"><div><h3>O ponto de encontro do canal e dos projetos</h3><p>Um servidor no Discord com espaço para jogos e cultura underground. Quem cuida da casa é o Robbie, um bot feito só para ele, no clima das redes sociais antigas.</p></div>
-        <div class="conv"><img src="robbie-disco.jpg" alt="Robbie, o bot do servidor"><p>O convite entra aqui em breve.</p></div></div></section>
+        <div class="carta" id="carta"><p class="chamada">Chegou uma carta para você</p>
+          <button class="env" id="abre" aria-label="Abrir a carta de convite" aria-expanded="false" aria-controls="papel"></button>
+          <div class="aba"></div><div class="papel" id="papel"><b>Você foi convidado!</b><p>O Robbie guardou um lugar para você no Project Club™.</p><!--convite--><p><b>O link chega em breve.</b></p><!--/convite--></div><div class="frente"></div><img class="selo" src="robbie-disco.jpg" alt=""></div></div></section>
       <section class="box so-disc" id="temas"><h2>Um perfil com a sua cara</h2><p class="lead">Cada pessoa tem um perfil com amigos, recados, conquistas e nível. São dez temas; escolha um para ver.</p>
         <div class="tema"><img id="temai" src="tema-rede2005.webp" width="1200" height="675" alt="Perfil de exemplo no tema Rede 2005"><div class="temas" id="temab" role="group" aria-label="Temas de perfil"><button data-t="rede2005" aria-pressed="true">Rede 2005</button><button data-t="janela" aria-pressed="false">Janela 2002</button><button data-t="mensageiro" aria-pressed="false">Mensageiro</button><button data-t="comunidade" aria-pressed="false">Vizinhança</button><button data-t="zine" aria-pressed="false">Zine de porão</button><button data-t="terminal" aria-pressed="false">Terminal</button><button data-t="madrugada" aria-pressed="false">Madrugada online</button><button data-t="fliperama" aria-pressed="false">Fliperama</button><button data-t="diario" aria-pressed="false">Diário secreto</button><button data-t="teatro" aria-pressed="false">Teatro de Papel</button></div></div></section>
       <section class="box so-disc"><h2>O que tem para fazer</h2><div class="faz">
@@ -283,6 +302,6 @@ footer{position:relative;border-top:1px solid var(--bd);background:var(--box);te
 footer a{display:inline-block;padding:11px 9px;font-weight:700}
 </style>
 <footer><div class="in"><a href="#inicio">Início</a><a href="#comunidade">Comunidade</a><a href="#videos">Vídeos</a><a href="#jogos">Jogos</a><a href="#projetos">Projetos</a></div></footer>
-<script src="/app.js?v=8750eefb01"></script>
+<script src="/app.js?v=f29ee8de9a"></script>
 </body>
 </html>
